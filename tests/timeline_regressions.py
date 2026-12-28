@@ -40,12 +40,12 @@ if __name__ == "__main__":
     replay(
         "outer link treated as embedded",
         "capture.js",
-        "if(boundary===row)return true;",
-        "if(!boundary)return true;",
+        "if (boundary === row) return true;",
+        "if (!boundary) return true;",
     )
     replay(
         "missing text ID outside standalone",
         "capture.js",
-        "if(!text){\n        // Compact cards",
-        "if(!text && location.pathname.includes('/status/')){\n        // Compact cards",
+        "if (!text) {\n        // Compact cards",
+        "if (!text && location.pathname.includes('/status/')) {\n        // Compact cards",
     )
