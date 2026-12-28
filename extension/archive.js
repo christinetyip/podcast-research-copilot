@@ -466,8 +466,15 @@ async function menu(id,action='menu'){
 
 const lanes=['Intent','Intelligence','Verification','Speed','Local AI','Orchestration'];
 const titleOf=id=>data?.pitches?.find(p=>p.id===id)?.question;
-const pitchURL=params.get('pitch'), postURL=params.get('id');
-let view=history.state || (pitchURL?{pitch:pitchURL}:postURL?{id:postURL}:{});
+function initialView(params) {
+  const pitch = params.get('pitch');
+  const tool = params.get('tool');
+  const id = params.get('id');
+  if (pitch) return { pitch };
+  if (tool) return { saved: true, tool };
+  return id ? { id } : {};
+}
+let view = history.state || initialView(params);
 function scope(){
   return Object.fromEntries(['pitch','tool','filter','hours','lastSeen','q','originalOnly','author'].filter(k=>view[k]).map(k=>[k,view[k]]));
 }
@@ -485,6 +492,7 @@ function navigate(next,push=true){
     const search=new URLSearchParams({demo:Number(demo)});
     if(view.pitch)search.set('pitch',view.pitch);
     if(view.id)search.set('id',view.id);
+    if(view.tool)search.set('tool',view.tool);
     history.pushState(view,'',replay?'#research':'index.html?'+search);
   }
   window.scrollTo(0,0);

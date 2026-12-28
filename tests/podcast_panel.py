@@ -155,6 +155,25 @@ def exercise(context):
     assert call("overview")["total"] == 4
     home.locator(".coverage").get_by_text("4 saved X posts").wait_for(timeout=5000)
 
+    # The panel sends both the inspected post ID and the selected tool.
+    # A tool link should show every matching post, even when opened in a new tab.
+    with context.expect_page(timeout=5000) as popup:
+        call("open", id="804", tool="Astra")
+    filtered = popup.value
+    filtered.set_default_timeout(4000)
+    filtered.get_by_role("button", name="× Astra", exact=True).wait_for()
+    assert set(
+        filtered.locator("article[data-id]").evaluate_all(
+            "rows => rows.map(row => row.dataset.id)"
+        )
+    ) == {"801", "802", "804"}
+    filtered.get_by_role("button", name="Clear filters").click()
+    filtered.locator('article[data-id="803"]').wait_for()
+    filtered.go_back()
+    filtered.get_by_role("button", name="× Astra", exact=True).wait_for()
+    filtered.close()
+    print("PASS tool link opens filtered posts, clears and restores on Back")
+
     def check_theme(theme):
         feed = context.new_page()
         feed.set_viewport_size({"width": 1200, "height": 720})

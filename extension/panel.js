@@ -1,7 +1,7 @@
 // Generated artwork only uses fixed local SVG palettes. Live portraits are local thumbnails only.
 const demoArt = (() => {
-const people=[['Maya Ito','mayabuilds','#f8c492','#2c2230','#fcbd94','#247376'],['Leo Park','leoparkdev','#96bce2','#20242e','#ffcc9f','#3d4987'],['Rina Bell','rinaio','#cec4fd','#8c462a','#ffdabd','#d54e54'],['Omar Shah','omar_ops','#a0d4c2','#2a2534','#b9714a','#253e4b'],['Nina Cole','ninacodes','#f5d490','#542f31','#a76344','#5a476d'],['Theo Reed','theoreed','#b5c3de','#674534','#ffcba5','#587d5c'],['Inez Mora','inezml','#e3b6d3','#44303c','#efac79','#ae343d'],['Kit Ng','kitng','#a9d8e6','#262437','#ffd7ae','#29294e']];
-function face(i,n=34){const [name,handle,b,h,s,c]=people[i];return `<svg aria-hidden="true" class="avatar" width="${n}" height="${n}" viewBox="0 0 48 48"><path fill="${b}" d="M0 0h48v48H0Z"/><path fill="${h}" d="${i%2?'M9 21Q6 6 22 5T39 25L28 34 14 29Z':'M7 39 9 17C12-2 39 0 39 20L42 39Z'}"/><path fill="${c}" d="M2 50q4-16 21-16t22 16Z"/><path fill="${s}" d="M19 30v7q6 5 11-1v-8M12 21q0-12 12-12t12 12q-1 14-11 14T12 21"/><path fill="${h}" d="${i%3===0?'M10 23Q7 6 24 6t14 17L31 12 27 19l-1-5-14 6Z':i%3===1?'M10 22Q4 6 21 5q16-2 18 16L29 13Q23 19 10 18Z':'M10 24Q7 5 24 6q14 0 14 17L23 12 13 24Z'}"/><path stroke="#302634" stroke-linecap="round" stroke-width="2.3" d="M20 22v1m10-1v1"/><path d="M23 29q3 2 5-1" fill="none" stroke="#573032" stroke-linecap="round"/>${i%3===1?'<path d="M14 20h9v6h-8Zm13 0h9v6h-8Zm-4 2h4" fill="none" stroke="#242532" stroke-width="1.5"/>':''}</svg>`}
+const people=[['Maya Ito','#f8c492','#2c2230','#fcbd94','#247376'],['Leo Park','#96bce2','#20242e','#ffcc9f','#3d4987'],['Rina Bell','#cec4fd','#8c462a','#ffdabd','#d54e54'],['Omar Shah','#a0d4c2','#2a2534','#b9714a','#253e4b'],['Nina Cole','#f5d490','#542f31','#a76344','#5a476d'],['Theo Reed','#b5c3de','#674534','#ffcba5','#587d5c'],['Inez Mora','#e3b6d3','#44303c','#efac79','#ae343d'],['Kit Ng','#a9d8e6','#262437','#ffd7ae','#29294e']];
+function face(i,n=34){const [,background,hair,skin,shirt]=people[i];return `<svg aria-hidden="true" class="avatar" width="${n}" height="${n}" viewBox="0 0 48 48"><path fill="${background}" d="M0 0h48v48H0Z"/><path fill="${hair}" d="${i%2?'M9 21Q6 6 22 5T39 25L28 34 14 29Z':'M7 39 9 17C12-2 39 0 39 20L42 39Z'}"/><path fill="${shirt}" d="M2 50q4-16 21-16t22 16Z"/><path fill="${skin}" d="M19 30v7q6 5 11-1v-8M12 21q0-12 12-12t12 12q-1 14-11 14T12 21"/><path fill="${hair}" d="${i%3===0?'M10 23Q7 6 24 6t14 17L31 12 27 19l-1-5-14 6Z':i%3===1?'M10 22Q4 6 21 5q16-2 18 16L29 13Q23 19 10 18Z':'M10 24Q7 5 24 6q14 0 14 17L23 12 13 24Z'}"/><path stroke="#302634" stroke-linecap="round" stroke-width="2.3" d="M20 22v1m10-1v1"/><path d="M23 29q3 2 5-1" fill="none" stroke="#573032" stroke-linecap="round"/>${i%3===1?'<path d="M14 20h9v6h-8Zm13 0h9v6h-8Zm-4 2h4" fill="none" stroke="#242532" stroke-width="1.5"/>':''}</svg>`}
   return {
     portrait(post,size) {
       const match = people.findIndex(([name]) => name === post.author);
@@ -657,7 +657,7 @@ const contextPanel = (() => {
         if(s!==current || cycle!==s.cycle) return;
         if(d.post && d.post.id!==s.id) throw Error('Post identity changed.');
         // Don't disturb an expanded source or keyboard focus on unrelated revisions.
-        const fingerprint=JSON.stringify({...d,revision:0});
+        const fingerprint=JSON.stringify(d);
         if(!d.post) s.missing=s.data?.post?3:s.missing+1;
         if(s.jump || s.error || s.fingerprint!==fingerprint || s.missing===3){
           Object.assign(s,{error:null,data:d,fingerprint});

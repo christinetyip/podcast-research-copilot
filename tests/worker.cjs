@@ -184,15 +184,15 @@ const call = (req,onX=false)=>new Promise(resolve=>events.request(req,{
   assert.ok((await commit).value.changed);
   assert.match((await call(remove,true)).error,/Review/);
   console.log('PASS removal is bound to the reviewed post and document, single use only');
-  assert.equal(view.subjectType,'product');
-  for(const item of [view.post,view.comparison,view.contextSource,...view.others]) {
+  for (const key of ['subjectType','comparison','contextSource']) assert(!(key in view));
+  for(const item of [view.post,...view.others]) {
     assert.equal(item.kind,'report');
     assert(!('vector' in item || 'note' in item));
   }
-  await call({action:'open',id:'999',subject:'Copper & Ink',subjectType:'product'},true);
+  await call({action:'open',id:'999',tool:'Copper & Ink'},true);
   const params=new URL(events.open).searchParams;
-  assert.equal(params.get('subjectType'),'product');
-  assert.equal(params.get('subject'),'Copper & Ink');
+  assert(!params.has('id'));
+  assert.equal(params.get('tool'),'Copper & Ink');
   assert.equal(params.get('demo'),'0');
   console.log('PASS X route boundaries, demo isolation, deep link and note redaction');
 

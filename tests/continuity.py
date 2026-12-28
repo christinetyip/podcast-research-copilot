@@ -179,7 +179,7 @@ def update(ctx, feed, shown):
     print("PASS stale tab guidance and shortcut", flush=True)
     ready = ctx.new_page()
     ready.goto(f"chrome-extension://{extension_id()}/index.html?demo=0")
-    assert ready.evaluate("api({action:'active'})")
+    assert ready.evaluate("api({action:'overview',demo:false})")["active"]
     feed.reload()
     feed.bring_to_front()
     feed.mouse.move(900, 590)

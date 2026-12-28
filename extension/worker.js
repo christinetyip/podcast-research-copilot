@@ -50,14 +50,12 @@ function host(request) {
   });
 }
 
-function archive(demo, subject='', id='', subjectType='', tool='',pitch='') {
+function archive(demo, {pitch,tool,id}={}) {
   const url = new URL(extension + 'index.html');
   url.searchParams.set('demo', demo ? '1' : '0');
-  if (pitch) url.searchParams.set('pitch',pitch);
-  else if (tool) url.searchParams.set('tool',tool);
-  else if (subject) url.searchParams.set('subject', subject);
-  if (subject && ['product','topic'].includes(subjectType)) url.searchParams.set('subjectType',subjectType);
-  if (id) url.searchParams.set('id', id);
+  if (pitch) url.searchParams.set('pitch', pitch);
+  else if (tool) url.searchParams.set('tool', tool);
+  else if (id) url.searchParams.set('id', id);
   return chrome.tabs.create({url:url.href});
 }
 chrome.runtime.onInstalled.addListener(({reason}) => {
@@ -155,9 +153,8 @@ async function handle(req, sender) {
   const page=sender.id===chrome.runtime.id && sender.url?.startsWith(extension);
   if (!page) {
     if (sender.id!==chrome.runtime.id || !sender.url?.startsWith('https://x.com/') ||
-        sender.frameId!==0 || req.demo || !['active','captureMode','capture','preview','cancelPreview','panel','open','reviewRemoval','removeInspected','addInspectedTool'].includes(req.action)) throw Error('Forbidden');
+        sender.frameId!==0 || req.demo || !['captureMode','capture','preview','cancelPreview','panel','open','reviewRemoval','removeInspected','addInspectedTool'].includes(req.action)) throw Error('Forbidden');
     if (req.action==='captureMode') return {active,automatic};
-    if (req.action==='active') return active;
     if (!active) throw Error('Capture paused');
     const path=new URL(sender.url).pathname;
     if (!supportsXPosts(path) && req.action!=='cancelPreview') throw Error('Private route or unsupported page');
@@ -196,10 +193,9 @@ async function handle(req, sender) {
       if(!review||review.token!==req.token||review.expires<=performance.now())throw Error('Review the post again before removing it.');
       delete current.review;
       req={action:'deleteMany',demo:false,ids,signature:review.signature};
-    }else req={action:req.action,token,gestureMs:req.gestureMs,receipt:req.receipt===true,demo:false,id:req.id,pitch:/^\d{1,22}$/.test(req.pitch)?req.pitch:'',subject:req.subject,subjectType:req.subjectType,tool:typeof req.tool==='string'?req.tool.slice(0,100):'',post:req.post};
+    }else req={action:req.action,token,gestureMs:req.gestureMs,receipt:req.receipt===true,demo:false,id:req.id,pitch:/^\d{1,22}$/.test(req.pitch)?req.pitch:'',tool:typeof req.tool==='string'?req.tool.slice(0,100):'',post:req.post};
   }
   if (req.action==='example' && (!page || req.demo!==true)) throw Error('Demo only');
-  if (req.action==='active') return active;
   if (req.action==='setActive') {
     if (req.demo) throw Error('Open the personal archive to change capture');
     const enabled=req.active===true;
@@ -215,7 +211,7 @@ async function handle(req, sender) {
     return enabled;
   }
   if (req.action==='open') {
-    await archive(page && req.demo===true,req.subject,req.id,req.subjectType,req.tool,req.pitch);
+    await archive(page && req.demo===true,req);
     return true;
   }
   if (req.action==='capture' && !req.demo) {
@@ -274,13 +270,13 @@ async function handle(req, sender) {
   if (!page && req.action==='panel') {
     const safe=p=>{
       if (!p) return null;
-      const {id,author,handle,body,published,title,product,tools,thumbnail,entityMatches,category,topics,finding,caveat,take,status,origin,manual,kind,editorial,pitchId}=p;
-      return {id,author,handle,body,published,title,product,tools,thumbnail,entityMatches,category,topics,finding,caveat,take,status,origin,manual,kind,editorial,pitchId};
+      const {id,author,handle,body,published,tools,thumbnail,entityMatches,status,origin,kind,editorial}=p;
+      return {id,author,handle,body,published,tools,thumbnail,entityMatches,status,origin,kind,editorial};
     };
-    const {post,comparison,contextSource,others,authors,count,signal,subject,subjectType,mentionTool,matchCounts,relatedTools,take,nextTest,revision}=value;
+    const {post,others,authors,count,mentionTool,matchCounts,relatedTools}=value;
     const current=inspections.get(sender.documentId);
     if(current && current.id===req.id)current.toolRevision=value.toolRevision;
-    return {pitch:value.pitch,post:safe(post),comparison:safe(comparison),contextSource:safe(contextSource),others:others.map(safe),authors,count,signal,subject,subjectType,mentionTool,matchCounts,relatedTools,take,nextTest,revision,toolRevision:value.toolRevision};
+    return {pitch:value.pitch,post:safe(post),others:others.map(safe),authors,count,mentionTool,matchCounts,relatedTools,toolRevision:value.toolRevision};
   }
   return value;
 }

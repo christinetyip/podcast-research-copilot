@@ -753,13 +753,7 @@ class Store:
             "others": [],
             "authors": 0,
             "count": 0,
-            "signal": "",
             "subject": "",
-            "take": "",
-            "comparison": None,
-            "contextSource": None,
-            "subjectType": "",
-            "revision": self._prefs()["revision"],
         }
         if not post:
             return out
@@ -781,11 +775,9 @@ class Store:
             if revision:
                 out["pitch"]["correction"] = dict(revision)
         subject = row["subject"]
-        out.update(subject=subject, take=post["take"])
+        out["subject"] = subject
         if not subject and not post["tools"]:
             return out
-        subject_type = "product" if post["product"] else "topic"
-        out["subjectType"] = subject_type
         # Count secondary mentions too, without treating another product's
         # findings as evidence about the selected tool.
         mention = self._panel_tool(post, now, tool)
@@ -845,10 +837,6 @@ class Store:
             for _, i, _ in sorted(people.values(), key=lambda x: x[0])[:8]
         ]
         out["others"] = others
-        if people:
-            out["signal"] = (
-                f"{len(people)} other {'author' if len(people) == 1 else 'authors'} · 48h"
-            )
         return out
 
     def snapshot(self):

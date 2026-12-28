@@ -297,7 +297,7 @@ class HoverTests(unittest.TestCase):
         more = self.s.handle(dict(action="panel", id="2", tool=target))
         self.assertEqual(more["authors"], 2)
         self.assertEqual(more["subject"], "Other")
-        self.assertIsNone(more["contextSource"])
+        self.assertNotIn("contextSource", more)
         self.assertEqual(
             self.s.handle(dict(action="panel", id="4", tool=target))["count"], 0
         )

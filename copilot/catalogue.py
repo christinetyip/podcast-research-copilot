@@ -47,7 +47,8 @@ def read(path):
 
 
 @lru_cache(maxsize=3)
-def index(path, mtime):
+def index(path, _mtime_ns):
+    """Include the file timestamp in the cache key so local edits take effect."""
     return tuple(
         (terms(p), r, p) for r in read(path) for k in FIELDS for p in r.get(k, [])
     )
