@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-state" viewBox="0 0 368 313" width="368" height="313" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_tw:var(--pele-title-weight,bold);--_fm:var(--pele-font-mono,monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="state"><style>
+.pele {
+  --pele-bg: #ffffff;
+  --pele-fg: #1c1c1c;
+  --pele-muted: #656565;
+  --pele-line: #808080;
+  --pele-surface: #fcfcfc;
+  --pele-surface-alt: #f1f1f1;
+  --pele-border: #c9c9c9;
+}
+.pele .blue rect { fill: #c3e0ff; }
+.pele .orange rect { fill: #f0d3bf; }
+.pele .purple rect { fill: #e3d5ff; }
+.pele .yellow rect { fill: #f0dcbf; }
+.pele .teal rect { fill: #bfe3df; }
+.pele .tan rect { fill: #e5d9ce; }
+.pele .pink rect { fill: #ffcbe6; }
+.pele .breaks rect {
+  fill: #ffecee !important;
+  stroke: #e72e3b !important;
+  stroke-width: 2.5px !important;
+}
+.pele .breaks text {
+  fill: #cd2834 !important;
+}
+.pele .mayBreak rect {
+  fill: #fff3e6 !important;
+  stroke: #e8730c !important;
+  stroke-width: 2.5px !important;
+}
+.pele .mayBreak text {
+  fill: #b85a06 !important;
+}
+.pele .bugPath rect {
+  stroke: #1680f3 !important;
+  stroke-width: 2.5px !important;
+}
+.pele .repeats rect {
+  stroke: #9b35d6 !important;
+  stroke-width: 2.5px !important;
+  stroke-dasharray: 6 3;
+}
+@media (prefers-color-scheme: dark) {
+  .pele {
+    --pele-bg: #1f1f1f;
+    --pele-fg: #f5f5f5;
+    --pele-muted: #acacac;
+    --pele-line: #939393;
+    --pele-surface: #121212;
+    --pele-surface-alt: #2c2c2c;
+    --pele-border: #4e4e4e;
+  }
+  .pele .blue rect { fill: #1b3857; }
+  .pele .orange rect { fill: #573117; }
+  .pele .purple rect { fill: #3c2e57; }
+  .pele .yellow rect { fill: #573d17; }
+  .pele .teal rect { fill: #174641; }
+  .pele .tan rect { fill: #3d3127; }
+  .pele .pink rect { fill: #57233e; }
+  .pele .breaks rect {
+    fill: #2e2021 !important;
+    stroke: #cf2b35 !important;
+  }
+  .pele .breaks text {
+    fill: #ff6463 !important;
+  }
+  .pele .mayBreak rect {
+    fill: #2e2619 !important;
+    stroke: #d0700f !important;
+  }
+  .pele .mayBreak text {
+    fill: #ffa257 !important;
+  }
+  .pele .bugPath rect {
+    stroke: #116dd2 !important;
+  }
+  .pele .repeats rect {
+    stroke: #9a3fcf !important;
+  }
+}
+</style><text class="pele-title" font-weight="var(--_tw)" text-anchor="middle" xml:space="preserve"><tspan x="184" y="25.6">Reference layout check</tspan></text><g transform="translate(0,36)"><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge pele-transition" data-id="edge0"><path d="M210.03,22L210.03,59"/><path class="pele-marker" d="M210.03,66L206.67,58L213.39,58Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge1"><path d="M186.03,110L186.03,122.25C186.03,132.01 162.88,138 125.1,138C87.33,138 64.18,153.2 64.18,178L64.18,203C64.18,208.63 110.04,208.63 110.04,214.25L110.04,218"/><path class="pele-marker" d="M110.04,225L106.68,217L113.4,217Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge2"><path d="M126.04,225L126.04,215.38C126.04,209.19 171.91,209.19 171.91,203L171.91,178C171.91,158 202.03,158 202.03,138L202.03,117"/><path class="pele-marker" d="M202.03,110L205.39,118L198.67,118Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge3"><path d="M218.03,110L218.03,138C218.03,158 248.14,158 248.14,178L248.14,203C248.14,208.63 278.26,208.63 278.26,214.25L278.26,218"/><path class="pele-marker" d="M278.26,225L274.9,217L281.62,217Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge4"><path d="M294.26,225L294.26,215.38C294.26,209.19 324.37,209.19 324.37,203L324.37,178C324.37,153.2 307.21,138 279.2,138C251.19,138 234.03,132.01 234.03,122.25L234.03,117"/><path class="pele-marker" d="M234.03,110L237.39,118L230.67,118Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="edge1"><rect x="10" y="180" width="108.35" height="21" rx="3" fill="var(--_bg)"/><text x="64.18" y="195.4" text-anchor="middle">Failure or Finish</text></g><g class="pele-edge-label" data-id="edge2"><rect x="138.35" y="180" width="67.12" height="21" rx="3" fill="var(--_bg)"/><text x="171.91" y="195.4" text-anchor="middle">NewBuild</text></g><g class="pele-edge-label" data-id="edge3"><rect x="225.47" y="180" width="45.34" height="21" rx="3" fill="var(--_bg)"/><text x="248.14" y="195.4" text-anchor="middle">Finish</text></g><g class="pele-edge-label" data-id="edge4"><rect x="290.81" y="180" width="67.12" height="21" rx="3" fill="var(--_bg)"/><text x="324.37" y="195.4" text-anchor="middle">NewBuild</text></g></g><g class="pele-nodes"><g class="pele-node pele-state" data-id="s0" transform="translate(210.03,88)"><rect x="-49.34" y="-22" width="98.69" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Checking</text></g><g class="pele-node pele-state" data-id="s1" transform="translate(118.04,247)"><rect x="-44.46" y="-22" width="88.91" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Blocked</text></g><g class="pele-node pele-state" data-id="s2" transform="translate(286.26,247)"><rect x="-42.68" y="-22" width="85.36" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Passed</text></g><g class="pele-node pele-state-start" data-id="root_start" transform="translate(210.03,15)"><circle r="7" fill="var(--_l)"/></g></g></g></svg>

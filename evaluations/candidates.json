@@ -1,0 +1,5 @@
+[
+ {"id":"51","question":"Can a second Glint review catch billing retries missed by tests?","category":"Verification","tools":["Glint"],"examples":["We tried Glint on ten patches and a second review caught a billing retry bug."]},
+ {"id":"52","question":"Can agents resume unfinished jobs after reboot?","category":"Orchestration","tools":[],"examples":["My agent resumed after a reboot but repeated the last API call."]},
+ {"id":"53","question":"Should Glint get screenshots to check UI regressions?","category":"Verification","tools":["Glint"],"examples":["Glint's second review caught a broken UI only with screenshots."]}
+]

@@ -1,0 +1,470 @@
+[
+  {
+    "case": 1,
+    "archive_wall_ms": 1174.6,
+    "archive": [
+      [
+        579,
+        92,
+        944.83
+      ]
+    ],
+    "proposal": {
+      "action": "creates",
+      "target": "",
+      "category": "Local AI",
+      "secondary": "",
+      "kind": "firsthand",
+      "tools": [
+        "MarbleFox"
+      ],
+      "evidence": "We ran MarbleFox on a 12 GB laptop GPU. It finished small patches offline but crashed when the repository doubled.",
+      "question": "When should MarbleFox be used on a 12 GB laptop GPU?",
+      "addition": "MarbleFox can handle small patches offline but crashes when the repository doubles.",
+      "challenge": "",
+      "experiment": "Compare MarbleFox on a 12 GB laptop GPU with a larger repository to observe the crash threshold.",
+      "episode": null
+    },
+    "decision": true,
+    "link": true,
+    "episode": true,
+    "podcast_wall_ms": 1002.1,
+    "podcast": [
+      [
+        308,
+        104,
+        820.55
+      ]
+    ]
+  },
+  {
+    "case": 2,
+    "proposal": {
+      "action": "strengthens",
+      "target": "51",
+      "category": "Verification",
+      "secondary": "",
+      "kind": "firsthand",
+      "tools": [
+        "glint"
+      ],
+      "evidence": "I tested glint's second review on 20 patches. It caught an untested double write in a billing retry.",
+      "question": "Can a second Glint review catch billing retries missed by tests?",
+      "addition": "A double write in a billing retry was caught by a second review, so builders should verify retry paths explicitly.",
+      "challenge": "",
+      "experiment": "",
+      "episode": null
+    },
+    "decision": true,
+    "link": true,
+    "episode": true,
+    "podcast_wall_ms": 992.5,
+    "podcast": [
+      [
+        416,
+        113,
+        800.63
+      ]
+    ],
+    "archive_wall_ms": 835.2,
+    "archive": [
+      [
+        578,
+        78,
+        587.38
+      ]
+    ]
+  },
+  {
+    "case": 3,
+    "archive_wall_ms": 1287.5,
+    "archive": [
+      [
+        592,
+        91,
+        686.07
+      ],
+      [
+        197,
+        18,
+        191.95
+      ]
+    ],
+    "proposal": {
+      "action": "challenges",
+      "target": "51",
+      "category": "Verification",
+      "secondary": "",
+      "kind": "correction",
+      "tools": [],
+      "evidence": "Correction: I reran the identical Glint review on those same ten patches. The retry bug slipped through every time. Our first report about catching it was wrong.",
+      "question": "Can a second Glint review catch billing retries missed by tests?",
+      "addition": "The correction invalidates the prior claim that a second review catches the billing retry bug.",
+      "challenge": "We tried Glint on ten patches and a second review caught a billing retry bug.",
+      "experiment": "",
+      "episode": null
+    },
+    "decision": true,
+    "link": true,
+    "episode": true,
+    "podcast_wall_ms": 1131.7,
+    "podcast": [
+      [
+        430,
+        104,
+        794.16
+      ]
+    ]
+  },
+  {
+    "case": 4,
+    "proposal": {
+      "action": "background",
+      "target": "",
+      "category": "Verification",
+      "secondary": "",
+      "kind": "repeat",
+      "tools": [],
+      "evidence": "Repeating the Glint team's claim that a second reviewer caught a retry bug. I haven't run this myself.",
+      "question": "",
+      "addition": "",
+      "challenge": "",
+      "experiment": "",
+      "episode": null
+    },
+    "decision": true,
+    "link": false,
+    "episode": true,
+    "podcast_wall_ms": 611.5,
+    "podcast": [
+      [
+        414,
+        49,
+        415.44
+      ]
+    ],
+    "archive_wall_ms": 874.6,
+    "archive": [
+      [
+        576,
+        85,
+        617.63
+      ]
+    ]
+  },
+  {
+    "case": 5,
+    "archive_wall_ms": 1432.2,
+    "archive": [
+      [
+        574,
+        105,
+        686.54
+      ],
+      [
+        183,
+        18,
+        192.24
+      ]
+    ],
+    "proposal": {
+      "action": "irrelevant",
+      "target": "",
+      "category": "",
+      "secondary": "",
+      "kind": "firsthand",
+      "tools": [],
+      "evidence": "",
+      "question": "",
+      "addition": "",
+      "challenge": "",
+      "experiment": "",
+      "episode": null
+    },
+    "decision": true,
+    "link": true,
+    "episode": true,
+    "podcast_wall_ms": 954.2,
+    "podcast": [
+      [
+        303,
+        57,
+        476.93
+      ]
+    ]
+  },
+  {
+    "case": 6,
+    "proposal": {
+      "action": "creates",
+      "target": "",
+      "category": "Intent",
+      "secondary": "",
+      "kind": "firsthand",
+      "tools": [
+        "coding agent",
+        "design sliders"
+      ],
+      "evidence": "I gave my coding agent live design sliders instead of a text prompt. We tuned typography and spacing in seconds but lost the values when we refreshed.",
+      "question": "When should I give my coding agent live design sliders instead of a text prompt?",
+      "addition": "Builders can use live design sliders to iterate on typography and spacing quickly, but must persist those values before refreshing.",
+      "challenge": "",
+      "experiment": "Compare a slider-driven build against a text-prompt build for speed and value persistence across a refresh.",
+      "episode": {
+        "id": "EP20",
+        "title": "Gemini Neon in T3 & Antigravity: Create a 100ms Design Feedback Loop",
+        "url": "https://youtu.be/_vETNF6W6Qk",
+        "passage": "A design jig allowed interactive adjustments to typography and spacing."
+      }
+    },
+    "decision": true,
+    "link": true,
+    "episode": true,
+    "podcast_wall_ms": 970.6,
+    "podcast": [
+      [
+        313,
+        114,
+        758.52
+      ]
+    ],
+    "archive_wall_ms": 1709.2,
+    "archive": [
+      [
+        584,
+        138,
+        882.51
+      ],
+      [
+        193,
+        35,
+        265.47
+      ]
+    ]
+  },
+  {
+    "case": 7,
+    "archive_wall_ms": 1361.9,
+    "archive": [
+      [
+        580,
+        77,
+        641.61
+      ],
+      [
+        189,
+        20,
+        216.49
+      ]
+    ],
+    "proposal": {
+      "action": "strengthens",
+      "target": "52",
+      "category": "Orchestration",
+      "secondary": "",
+      "kind": "firsthand",
+      "tools": [
+        "assistant",
+        "checkpoint",
+        "API call"
+      ],
+      "evidence": "After a laptop reboot my assistant picked up the interrupted job from a checkpoint. Only the unfinished API call needed to run again.",
+      "question": "Can agents resume unfinished jobs after reboot?",
+      "addition": "Builders can rely on checkpoint resume for interrupted jobs, but must rerun the unfinished API call.",
+      "challenge": "",
+      "experiment": "",
+      "episode": null
+    },
+    "decision": true,
+    "link": true,
+    "episode": true,
+    "podcast_wall_ms": 1050.5,
+    "podcast": [
+      [
+        418,
+        106,
+        763.96
+      ]
+    ]
+  },
+  {
+    "case": 8,
+    "podcast_error": "Weak evidence link",
+    "podcast_wall_ms": 1044.2,
+    "podcast": [
+      [
+        424,
+        101,
+        755.95
+      ]
+    ],
+    "archive_wall_ms": 896.6,
+    "archive": [
+      [
+        586,
+        91,
+        682.75
+      ]
+    ]
+  },
+  {
+    "case": 9,
+    "archive_wall_ms": 841.3,
+    "archive": [
+      [
+        566,
+        99,
+        645.36
+      ]
+    ],
+    "proposal": {
+      "action": "irrelevant",
+      "target": "",
+      "category": "",
+      "secondary": "",
+      "kind": "firsthand",
+      "tools": [],
+      "evidence": "",
+      "question": "",
+      "addition": "",
+      "challenge": "",
+      "experiment": "",
+      "episode": null
+    },
+    "decision": true,
+    "link": true,
+    "episode": true,
+    "podcast_wall_ms": 703.6,
+    "podcast": [
+      [
+        404,
+        50,
+        462.84
+      ]
+    ]
+  },
+  {
+    "case": 10,
+    "proposal": {
+      "action": "background",
+      "target": "",
+      "category": "Intent",
+      "secondary": "",
+      "kind": "repeat",
+      "tools": [],
+      "evidence": "Rumor has it that CedarLang is launching a new compiler tomorrow. No benchmarks yet.",
+      "question": "",
+      "addition": "",
+      "challenge": "",
+      "experiment": "",
+      "episode": null
+    },
+    "decision": true,
+    "link": true,
+    "episode": true,
+    "podcast_wall_ms": 707.4,
+    "podcast": [
+      [
+        302,
+        50,
+        445.53
+      ]
+    ],
+    "archive_wall_ms": 835.7,
+    "archive": [
+      [
+        573,
+        78,
+        604.14
+      ]
+    ]
+  },
+  {
+    "case": 11,
+    "archive_wall_ms": 1358.3,
+    "archive": [
+      [
+        579,
+        90,
+        667.39
+      ],
+      [
+        188,
+        18,
+        206.48
+      ]
+    ],
+    "proposal": {
+      "action": "strengthens",
+      "target": "53",
+      "category": "Verification",
+      "secondary": "",
+      "kind": "firsthand",
+      "tools": [
+        "Glint"
+      ],
+      "evidence": "Our second Glint review caught a UI regression after we supplied screenshots. It missed the identical issue in text-only diffs.",
+      "question": "Should Glint get screenshots to check UI regressions?",
+      "addition": "Builders should supply screenshots to catch UI regressions that text-only diffs miss.",
+      "challenge": "",
+      "experiment": "",
+      "episode": null
+    },
+    "decision": true,
+    "link": true,
+    "episode": true,
+    "podcast_wall_ms": 946.2,
+    "podcast": [
+      [
+        417,
+        93,
+        693.1
+      ]
+    ]
+  },
+  {
+    "case": 12,
+    "proposal": {
+      "action": "creates",
+      "target": "",
+      "category": "Speed",
+      "secondary": "",
+      "kind": "firsthand",
+      "tools": [
+        "autoresearch loop",
+        "faster reference project",
+        "Widget load time"
+      ],
+      "evidence": "We tried an autoresearch loop against a faster reference project. Widget load time improved, but only on the benchmark inputs.",
+      "question": "When should an autoresearch loop be trusted for performance gains?",
+      "addition": "Builders should not assume benchmark improvements generalize to all inputs.",
+      "challenge": "",
+      "experiment": "Compare autoresearch loop results on non-benchmark inputs against baseline.",
+      "episode": {
+        "id": "EP18",
+        "title": "Make Apps Up to 14x Faster with Coding Agents: Learn from T3 Code and Autoresearch",
+        "url": "https://youtu.be/UxOf6LAY0mQ",
+        "passage": "Benchmark the existing stack against a reference project and run an autoresearch loop."
+      }
+    },
+    "decision": true,
+    "link": true,
+    "episode": true,
+    "podcast_wall_ms": 895.9,
+    "podcast": [
+      [
+        308,
+        102,
+        695.47
+      ]
+    ],
+    "archive_wall_ms": 923.9,
+    "archive": [
+      [
+        579,
+        94,
+        677.47
+      ]
+    ]
+  }
+]

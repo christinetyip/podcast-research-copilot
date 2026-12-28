@@ -1,0 +1,37 @@
+---
+title: "Manage a source"
+---
+stateDiagram-v2
+  s0: Saved post
+  s1: Corrected
+  s2: Confirm
+  s3: Unbookmarked
+  s4: Processing
+  s5: Annotated
+  s6: Empty
+  [*] --> s0
+  s0 --> s1: you correct the finding
+  s0 --> s2: you choose removal
+  s0 --> s3: you unbookmark
+  s0 --> s4: flint starts
+  s0 --> s5: you add anote
+  s1 --> s2: you choose removal
+  s2 --> s0: you cancel removal
+  s2 --> s6: you confirm removal
+  s3 --> s0: you bookmark
+  s3 --> s1: you correct the finding
+  s3 --> s2: you choose removal
+  s4 --> s0: flint fails or flint finishes
+  s4 --> s1: you correct the finding
+  s4 --> s2: you choose removal
+  s4 --> s3: you unbookmark
+  s4 --> s5: you add anote
+  s5 --> s1: you correct the finding
+  s5 --> s2: you choose removal
+  s5 --> s3: you unbookmark
+  s2 --> s1: you cancel removal
+  s2 --> s3: you cancel removal
+  s2 --> s4: you cancel removal
+  s3 --> s4: you bookmark
+  s2 --> s5: you cancel removal
+  s3 --> s5: you bookmark

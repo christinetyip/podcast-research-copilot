@@ -1,0 +1,93 @@
+[
+  {
+    "case": 0,
+    "pitch": "950",
+    "action": "creates",
+    "kind": "firsthand",
+    "tools": [
+      "Loon"
+    ],
+    "question": "When should a prop contract be suggested before editing a UI?",
+    "angle": "Builders can avoid inventing optional fields by defining the prop contract before edits, but may need extra time for the first draft."
+  },
+  {
+    "case": 1,
+    "pitch": "951",
+    "action": "creates",
+    "kind": "firsthand",
+    "tools": [
+      "payment responses",
+      "expired-card regression",
+      "handwritten mocks"
+    ],
+    "question": "When should a coding agent replay recorded payment responses?",
+    "angle": "Builders can use recorded payment responses to catch expired-card regressions that handwritten mocks miss."
+  },
+  {
+    "case": 3,
+    "pitch": "953",
+    "action": "creates",
+    "kind": "firsthand",
+    "tools": [
+      "code",
+      "green build"
+    ],
+    "question": "When should an agent index only code that changed since the last green build?",
+    "angle": "Builders can avoid stale retrieval by indexing only changed code, but renames can break retrieval so they need a fallback for renamed files."
+  },
+  {
+    "case": 4,
+    "pitch": "954",
+    "action": "creates",
+    "kind": "firsthand",
+    "tools": [
+      "local databases"
+    ],
+    "question": "When should builders isolate parallel agents in separate local databases?",
+    "angle": "Builders can test whether separate local databases prevent fixture collisions without doubling disk usage."
+  },
+  {
+    "case": 5,
+    "pitch": "955",
+    "action": "creates",
+    "kind": "firsthand",
+    "tools": [
+      "local coding model",
+      "GPU layers",
+      "laptop"
+    ],
+    "question": "When should a builder offload half the GPU layers of a local coding model?",
+    "angle": "Half offloading lets the model fit on a laptop, but pauses make autocomplete unusable."
+  },
+  {
+    "case": 6,
+    "pitch": "956",
+    "action": "creates",
+    "kind": "firsthand",
+    "tools": [],
+    "question": "Can an agent propose interface sketches before coding?",
+    "angle": "Asking an agent for interface sketches before coding can reveal missed accessibility requirements."
+  },
+  {
+    "case": 7,
+    "pitch": "957",
+    "action": "creates",
+    "kind": "firsthand",
+    "tools": [
+      "affected package tests"
+    ],
+    "question": "When should an agent replace a full CI run with affected package tests?",
+    "angle": "Replacing a full CI run with affected package tests speeds feedback but can break downstream imports."
+  },
+  {
+    "case": 10,
+    "pitch": "951",
+    "action": "challenges",
+    "kind": "correction",
+    "tools": [
+      "original handwritten mocks"
+    ],
+    "question": "When should a coding agent replay recorded payment responses?",
+    "angle": "The author revised the earlier report. Check the corrected result before using it on air."
+  }
+]

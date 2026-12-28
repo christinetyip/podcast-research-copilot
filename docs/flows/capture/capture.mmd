@@ -1,0 +1,30 @@
+---
+title: "Save a post"
+---
+stateDiagram-v2
+  s0: Paused
+  s1: ClosedPaused
+  s2: Watching
+  s3: ClosedWatching
+  s4: Storage error
+  s5: Queued on Mac
+  s6: Sending
+  s7: Waiting for receipt
+  s8: Retry after commit
+  s9: Saved
+  [*] --> s0
+  s0 --> s1: chrome closes
+  s0 --> s2: you start capture
+  s1 --> s0: you reopen paused
+  s2 --> s0: you pause capture
+  s2 --> s3: chrome closes
+  s2 --> s4: chrome cannot store the post
+  s2 --> s5: the post enters view
+  s3 --> s2: you reopen watching
+  s4 --> s5: the post enters view
+  s5 --> s6: the worker sends the event
+  s6 --> s5: chrome closes or the bridge disconnects
+  s6 --> s7: the host commits the post
+  s7 --> s8: chrome closes or the bridge disconnects
+  s7 --> s9: the worker receives the receipt
+  s8 --> s7: the host commits the post

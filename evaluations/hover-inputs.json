@@ -1,0 +1,13 @@
+[
+  "I made Loon suggest a prop contract before editing our UI. It stopped inventing optional fields, but my first draft took longer.",
+  "I switched my coding agent to replaying recorded payment responses. It caught an expired-card regression our handwritten mocks missed.",
+  "I benchmarked Gale on an offline laptop. Trimming context cut first token time in half.",
+  "My agent indexed only code that changed since the last green build. Indexing was faster but renames broke retrieval.",
+  "I tried isolating parallel agents in separate local databases. Fixture collisions disappeared but disk usage doubled.",
+  "I tested my local coding model with half the GPU layers offloaded. It fit on a laptop but pauses made autocomplete unusable.",
+  "I let an agent propose three interface sketches before coding. The sketches surfaced an accessibility requirement we had missed.",
+  "I replaced an agent's full CI run with affected package tests. Feedback got faster but one downstream import broke.",
+  "The bakery is closed for renovations next Tuesday.",
+  "I hear the new local model is faster. I haven't tested it.",
+  "Correction: I reran the same expired-card test with the original handwritten mocks. They also caught the regression when I fixed the date."
+]

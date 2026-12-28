@@ -1,0 +1,208 @@
+[
+  {
+    "id": "EP01",
+    "title": "Point, Don’t Describe: A Better Way to Work With AI Agents",
+    "url": "https://youtu.be/b8O4KFCCCV8",
+    "practices": [
+      "Visual feedback through screenshot annotation and pointing."
+    ]
+  },
+  {
+    "id": "EP02",
+    "title": "Understanding Loops and Graphs in Modern Coding Agents",
+    "url": "https://youtu.be/_-Wl4du0alI",
+    "practices": [
+      "Parallel subagents exchange summaries across separate context windows."
+    ]
+  },
+  {
+    "id": "EP03",
+    "title": "4 Emerging Practices in Agentic Engineering",
+    "url": "https://youtu.be/SvTVNdA_k4I",
+    "practices": [
+      "Use precise engineering language and an independent test oracle."
+    ]
+  },
+  {
+    "id": "EP04",
+    "title": "Beyond Root-Level Harness Engineering: A Different Environment for Every Task",
+    "url": "https://youtu.be/iXPxELQQCXk",
+    "practices": [
+      "Specialize the harness environment for each task."
+    ]
+  },
+  {
+    "id": "EP05",
+    "title": "Context Hygiene for Coding Agents: Murder, Lobotomy, or Diary",
+    "url": "https://youtu.be/XaeBYBcmTRE",
+    "practices": [
+      "Context hygiene for long sessions. Decide what to keep in active memory."
+    ],
+    "questions": [
+      "What belongs in active context?"
+    ]
+  },
+  {
+    "id": "EP06",
+    "title": "Make Your Coding Agents Expert Designers",
+    "url": "https://youtu.be/FoOMjRLC7Co",
+    "practices": [
+      "Break design work into smaller tasks with visual feedback."
+    ]
+  },
+  {
+    "id": "EP07",
+    "title": "Stop Talking to Your AI: Let It See Instead",
+    "url": "https://youtu.be/oDFQHf8TeGM",
+    "practices": [
+      "Screen recordings expose repeated friction across apps."
+    ]
+  },
+  {
+    "id": "EP08",
+    "title": "New Model Dropped? 4 Ways to De-slop Your Project",
+    "url": "https://youtu.be/F6SvBMkdikg",
+    "practices": [
+      "Review obsolete guardrails and slow checks after a model upgrade."
+    ]
+  },
+  {
+    "id": "EP09",
+    "title": "The Fall 2026 Workflow for Starting Projects with Coding Agents",
+    "url": "https://youtu.be/5TAaehxbkLw",
+    "practices": [
+      "Start projects with fewer prescriptions and concentrate on key decisions."
+    ]
+  },
+  {
+    "id": "EP10",
+    "title": "Jev and Decision Models: A New Layer for AI Agents",
+    "url": "https://youtu.be/icujI6SX4Ko",
+    "practices": [
+      "Use decision models like Jev for bounded judgments and typed choices."
+    ]
+  },
+  {
+    "id": "EP11",
+    "title": "How to Build and Verify Agent-Written Code with Bend 2",
+    "url": "https://youtu.be/J2H0_5lFIQU",
+    "practices": [
+      "Bend 2 lets agents write proofs alongside programs."
+    ],
+    "open": [
+      "Does a verified rule express the intended requirement?"
+    ]
+  },
+  {
+    "id": "EP12",
+    "title": "How to Build AI Agents Like Dots, Instinct, Muse & Grok Bot",
+    "url": "https://youtu.be/l2PZADV-1-0",
+    "practices": [
+      "Compare sandbox costs, shared memory and scheduling when choosing a harness."
+    ]
+  },
+  {
+    "id": "EP13",
+    "title": "The Hidden Bottleneck Killing Your AI Coding Speed",
+    "url": "https://youtu.be/Z3h0i_hrAPQ",
+    "practices": [
+      "Offload slow builds with Crabbox or parallelize verification to shorten feedback loops."
+    ],
+    "questions": [
+      "Can fewer tests preserve coverage?"
+    ]
+  },
+  {
+    "id": "EP14",
+    "title": "Pi Durable: The Missing Piece for AI Agents That Keep Working",
+    "url": "https://youtu.be/BB84EzZjF3U",
+    "practices": [
+      "Pi Durable lets agents resume interrupted workflows from persistent state."
+    ],
+    "questions": [
+      "Where should durable state live?"
+    ]
+  },
+  {
+    "id": "EP15",
+    "title": "Your Coding Agent Should Start Proving Its Code | Formal Verification Skill, Bend2, Drifting Models",
+    "url": "https://youtu.be/yex-Xq0_orw",
+    "practices": [
+      "Verified models can drift away from implementation during edits."
+    ],
+    "open": [
+      "How can we keep a formal model aligned with working code?"
+    ]
+  },
+  {
+    "id": "EP16",
+    "title": "Adapting Poteto's (Creator of pstack) /statechart Skill: Catch Bugs Before Coding",
+    "url": "https://youtu.be/8PUWVSrqZaE",
+    "practices": [
+      "Model state transitions and check promises for edge cases before implementation."
+    ]
+  },
+  {
+    "id": "EP18",
+    "title": "Make Apps Up to 14x Faster with Coding Agents: Learn from T3 Code and Autoresearch",
+    "url": "https://youtu.be/UxOf6LAY0mQ",
+    "practices": [
+      "Benchmark the existing stack against a reference project and run an autoresearch loop."
+    ],
+    "findings": [
+      "Updating a view only when its data changed cut idle CPU use in the Electron example."
+    ],
+    "questions": [
+      "Can an agent improve performance without rewriting the application?"
+    ]
+  },
+  {
+    "id": "EP19",
+    "title": "He Created FlatBuffers at Google, Then Built Goose Lang With Coding Agents | Wouter van Oortmerssen",
+    "url": "https://youtu.be/QXjUE517yLE",
+    "practices": [
+      "Use a handwritten compiler as a style reference and keep design notes."
+    ]
+  },
+  {
+    "id": "EP20",
+    "title": "Gemini Neon in T3 & Antigravity: Create a 100ms Design Feedback Loop",
+    "url": "https://youtu.be/_vETNF6W6Qk",
+    "practices": [
+      "Try design changes with live sliders in a jig, then copy chosen settings."
+    ],
+    "findings": [
+      "A design jig allowed interactive adjustments to typography and spacing."
+    ]
+  },
+  {
+    "id": "EP21",
+    "title": "13 Terms Expert Engineers Use to Steer Coding Agents",
+    "url": "https://youtu.be/LodCVVSBKpM",
+    "practices": [
+      "Use a precise term like nine-patch to specify image resizing."
+    ]
+  },
+  {
+    "id": "EP22",
+    "title": "GPT-6.3 Astra Is INSANE. Here's How We Did It",
+    "url": "https://youtu.be/P7RGjievRlw",
+    "practices": [
+      "Use phone footage as a specification for a 3D application."
+    ],
+    "findings": [
+      "A phone video and measurements became a room planner with movable furniture."
+    ]
+  },
+  {
+    "id": "EP23",
+    "title": "Coding Agents in 2027: What to Learn and Unlearn",
+    "url": "https://youtu.be/xzbLqNSc8SU",
+    "practices": [
+      "Review real project conversations with /grade-me to identify gaps in engineering practice."
+    ],
+    "findings": [
+      "The project review exposed a guardrail the team had stopped following."
+    ]
+  }
+]

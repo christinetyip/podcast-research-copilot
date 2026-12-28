@@ -1,0 +1,58 @@
+---
+title: "Ask Flint - Save an answer"
+---
+stateDiagram-v2
+  s0: Answer
+  s1: Archive
+  s2: Source removed
+  s3: Saving
+  s4: No saved answers
+  s5: Save failed
+  s6: Unavailable
+  s7: Unconfirmed
+  s8: Saved answers
+  s9: Saved answers - source unavailable
+  s10: Saved answer
+  s11: Saved answer - source unavailable
+  [*] --> s0
+  s0 --> s1: Close
+  s0 --> s2: Source removed
+  s0 --> s3: Save answer
+  s1 --> s4: Read history
+  s1 --> s6: Offline
+  s2 --> s1: Close
+  s3 --> s1: Close
+  s3 --> s5: Save failed
+  s3 --> s7: Receipt missing
+  s4 --> s1: Close
+  s5 --> s3: Retry save
+  s5 --> s1: Close
+  s5 --> s2: Source removed
+  s6 --> s1: Close
+  s6 --> s4: Read history
+  s3 --> s2: Save failed
+  s3 --> s8: Save confirmed
+  s7 --> s1: Close
+  s7 --> s4: Read history
+  s7 --> s6: Offline
+  s1 --> s8: Read history
+  s8 --> s1: Close
+  s8 --> s9: Source removed
+  s8 --> s10: Open answer
+  s3 --> s9: Save confirmed
+  s7 --> s8: Read history
+  s1 --> s9: Read history
+  s9 --> s1: Close
+  s9 --> s11: Open answer
+  s6 --> s8: Read history
+  s10 --> s8: Read history
+  s10 --> s1: Close
+  s10 --> s4: Remove answer
+  s10 --> s6: Offline
+  s10 --> s11: Source removed
+  s7 --> s9: Read history
+  s6 --> s9: Read history
+  s11 --> s9: Read history
+  s11 --> s1: Close
+  s11 --> s4: Remove answer
+  s11 --> s6: Offline

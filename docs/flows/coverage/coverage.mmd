@@ -1,0 +1,12 @@
+---
+title: "Reference layout check"
+---
+stateDiagram-v2
+  s0: Checking
+  s1: Blocked
+  s2: Passed
+  [*] --> s0
+  s0 --> s1: Failure or Finish
+  s1 --> s0: NewBuild
+  s0 --> s2: Finish
+  s2 --> s0: NewBuild

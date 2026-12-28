@@ -1,0 +1,41 @@
+RecoverEcho The shortest path has 2 steps:
+0. Analyze with suggestions
+1. Flint replies: Check · echo
+2. Validate: Saved · analysis failed
+BoundedRetry The shortest path has 3 steps:
+0. Analyze with suggestions
+1. Flint replies: Check · echo
+2. Validate: Discard copied question
+3. Retry once: Analyze with suggestions
+BoundedRetry The shortest path has 6 steps:
+0. Analyze with suggestions
+1. Flint replies: Check · echo
+2. Validate: Discard copied question
+3. Retry once: Analyze without suggestions
+4. Flint replies: Recheck · echo
+5. Validate: Discard copied question
+6. Retry once: Exceeded retry budget
+VerifiedOnly The shortest path has 2 steps:
+0. Analyze with suggestions
+1. Flint replies: Check · echo
+2. Validate: Ready · echo
+UseValid The shortest path has 5 steps:
+0. Analyze with suggestions
+1. Flint replies: Check · echo
+2. Validate: Discard copied question
+3. Retry once: Analyze without suggestions
+4. Flint replies: Recheck · novel
+5. Validate: Saved · analysis failed
+Preserve The shortest path has 3 steps:
+0. Analyze with suggestions
+1. Edit or remove: Removed
+2. Flint replies: Removed
+3. Validate: Late reply published
+Preserve The shortest path has 2 steps:
+0. Analyze with suggestions
+1. Flint replies: Check · invalid
+2. Validate: Lost original
+Settles TLC's counterexample is in tlc-Settles.out. It has 1 step:
+0. Analyze with suggestions
+1. Flint replies: Check · echo
+The run stops in "Check · echo" forever.

@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Podcast Research Copilot",
+  "version": "1.0.0",
+  "description": "Turn everyday browsing into podcast research. Hover on X or press Option + X to save evidence for your next episode.",
+  "permissions": [
+    "nativeMessaging",
+    "storage",
+    "alarms"
+  ],
+  "action": {
+    "default_title": "Open episode ideas"
+  },
+  "background": {
+    "service_worker": "worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*"
+      ],
+      "js": [
+        "api.js",
+        "panel.js",
+        "routes.js",
+        "capture.js"
+      ]
+    }
+  ],
+  "incognito": "not_allowed",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0hdPGEidbESvVTBoFhvkWn9VulJrqP9tlzEgj3Wtbe5mR3AA3vWujNieLSLvnV6uMLXzn3xvgRdEC3bJln/hX2p7+RjKnN60+/oOLxAviLXsVDXY1x7a0iGEf8O1KHHjs38iit1FMa0a+yKE2xKvrdBXZ/thRY2cEpWTbB3rxTtzGS3Xqo8JSIPLNpPvNJP2ZO/ubSijeYr+wuIQ3IxE16dOxUmem+FBcBXYZelSrzfB2Tl5DToQc7Gc+pqeNeDzKJ3K3qDmZXPqat1OahTMsDDwSUSTYnNJnBVMcdni3hVf1mIMzPJ+rP+qD4gfZ8u5uZN8JMmpqHY5uyzGJZYe/QIDAQAB"
+}

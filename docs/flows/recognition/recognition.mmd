@@ -1,0 +1,19 @@
+---
+title: "Before a post is saved"
+---
+stateDiagram-v2
+  s0: Feed
+  s1: Countdown
+  s2: Unverified post
+  s3: Unsupported page
+  [*] --> s0
+  s0 --> s1: Move onto text
+  s0 --> s0: Option + X or Navigate or Card changes or Move onto text or Ignore stale timer
+  s0 --> s2: Option + X
+  s0 --> s3: Option + X
+  s1 --> s1: Preview or Ignore stale timer
+  s1 --> s0: Inspect or Option + X or Scroll or Esc to cancel or Navigate or Card changes
+  s2 --> s0: Move onto text or Dismiss or Navigate or Card changes
+  s2 --> s2: Option + X or Ignore stale timer
+  s3 --> s0: Move onto text or Dismiss or Navigate or Card changes
+  s3 --> s3: Option + X or Ignore stale timer

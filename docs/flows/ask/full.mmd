@@ -1,0 +1,51 @@
+---
+title: "Ask Flint · complete transition graph"
+---
+stateDiagram-v2
+  s0: Collection
+  s1: Question
+  s2: Searching
+  s3: Original examined
+  s4: Partial answer
+  s5: Unavailable
+  s6: Answer
+  s7: Out-of-scope read
+  s8: Unsaved source shown
+  s9: Deleted source shown
+  [*] --> s0
+  s0 --> s1: you open ask
+  s0 --> s0: another tab unbookmarks maya or another tab deletes maya or flint reads maya or the reply arrives or the request fails or flint reads leo
+  s1 --> s1: you widen scope or another tab unbookmarks maya or another tab deletes maya or you narrow scope or flint reads maya or the reply arrives or the request fails or flint reads leo
+  s1 --> s2: you ask
+  s1 --> s0: you return
+  s2 --> s1: you widen scope or you narrow scope
+  s2 --> s0: you return
+  s2 --> s3: flint reads maya or flint reads leo
+  s2 --> s2: another tab unbookmarks maya or another tab deletes maya
+  s2 --> s4: the reply arrives
+  s2 --> s5: the request fails or the request times out
+  s3 --> s1: you widen scope or you narrow scope
+  s3 --> s0: you return
+  s3 --> s3: another tab unbookmarks maya or another tab deletes maya or flint reads leo or flint reads maya
+  s3 --> s6: the reply arrives
+  s3 --> s5: the request fails or the request times out
+  s4 --> s1: you widen scope or another tab unbookmarks maya or another tab deletes maya or you narrow scope
+  s4 --> s0: you return
+  s5 --> s2: you ask
+  s5 --> s0: you return
+  s5 --> s5: another tab unbookmarks maya or another tab deletes maya or flint reads maya or the reply arrives or the request fails or flint reads leo
+  s2 --> s6: the reply arrives
+  s1 --> s7: flint reads leo or flint reads maya
+  s3 --> s4: the reply arrives
+  s4 --> s4: another tab unbookmarks maya
+  s3 --> s8: the reply arrives
+  s3 --> s9: the reply arrives
+  s6 --> s1: you widen scope or another tab unbookmarks maya or another tab deletes maya or you narrow scope
+  s6 --> s0: you return
+  s0 --> s7: flint reads leo or flint reads maya
+  s7 --> s7: you widen scope or you return or flint reads maya or another tab unbookmarks maya or another tab deletes maya or the reply arrives or the request fails or you open ask or you narrow scope or you ask or flint reads leo or the request times out
+  s8 --> s1: you widen scope or another tab deletes maya
+  s8 --> s0: you return
+  s9 --> s1: you widen scope or you narrow scope
+  s9 --> s0: you return
+  s6 --> s6: another tab unbookmarks maya

@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Flint · Flow verification</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:var(--foreground,#202238);font:14px/1.48 var(--font-sans,system-ui);--mut:var(--muted-foreground,#646880);--purple:#5742c7;--line:var(--border,#dedfe9)}
+main{max-width:1020px;margin:auto}h1{font-size:23px;margin:0 0 3px;letter-spacing:-.7px}p{margin:4px 0 12px}.mut{color:var(--mut);font-size:12px}
+button,select{font:inherit;color:inherit;cursor:pointer;border:none;background:none}button{padding:0;text-align:left}button:focus-visible,select:focus-visible{outline:2px solid #816aff;outline-offset:3px}
+nav,.transport,header,.line,.tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;margin:9px 0 14px}
+nav button,.tabs button{border:1px solid var(--line);border-radius:8px;font-size:12px;font-weight:600;padding:7px 10px}button[aria-pressed=true]{color:#5338bd;background:#f0edff;border-color:#cfc6fb}
+.grid{display:grid;grid-template-columns: minmax(200px,0.87fr) minmax(295px,1.3fr);gap:18px;align-items:start}
+.steps{padding:0;margin:0;list-style:none}li{position:relative}li:not(:last-child):before{content:"";position:absolute;top:24px;bottom:-12px;left:18px;width:1px;background:var(--line)}
+li button{position:relative;display:flex;align-items:center;gap:10px;width:100%;padding:9px 6px;border-radius:10px;font-size:13px;font-weight:500;min-height:44px}
+li button:hover{box-shadow:inset 0 0 0 1px var(--line)}.num{font-variant-numeric:tabular-nums;display:grid;place-items:center;flex:0 0 25px;height:25px;border:1px solid var(--line);background:var(--card,#fff);color:var(--mut);border-radius:50%;font-size:12px}
+li [aria-pressed=true] .num{background:#5b42c8;color:white;border:0}li:last-child [aria-pressed=true]{background:#ffedeb;color:#a52b23}li:last-child [aria-pressed=true] .num{background:#bc3a38}
+.preview{border-radius:15px;overflow:hidden;border:1px solid #dedfed;background:#f6f7fc;color:#202239;padding:12px;min-height:266px}
+.cap{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#625b87;font-size:11px;letter-spacing:.3px;font-weight:600;margin:0 2px 9px}.paper{background:white;border:1px solid #e1e2ed;box-shadow:0 3px 4px #23205705;padding:15px;border-radius:11px}.paper b{font-size:16px;letter-spacing:-.3px}.scope{font-size:12px;padding:4px 8px;border-radius:6px;background:#f2effe;color:#543aba}.question{margin:11px 0 8px;font-weight:550;line-height:1.4}.copy{font-size:13px;color:#50516a;margin-top:8px}.danger{color:#a12729;background:#ffefeb;font-size:12px;border-radius:9px;margin-top:10px;padding:9px 11px}.transport{margin-top:11px;justify-content:space-between}.transport button{font-weight:550;font-size:12px;color:#5541bf;padding:6px 9px;border:1px solid #dcd7f7;border-radius:7px;background:white}.transport button:disabled{opacity:.5}
+h2{font-size:16px;letter-spacing:-.3px;margin:0}.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 14px}.option{border:1px solid var(--line);border-radius:12px;padding:12px;font-size:13px}.option b{display:block;margin-bottom:6px}.option small{display:block;margin-top:8px;font-size:12px;color:var(--mut)}.mini{padding:10px;background:#f3f1ff;color:#352c69;border-radius:8px;font-size:12px}.mini strong{display:block;margin-top:4px;color:#5742c7}.sub{color:var(--mut);font-size:11px;letter-spacing:.8px;font-weight:600;text-transform:uppercase;margin-bottom:5px}
+details{border-top:1px solid var(--line);padding:11px 0}summary{cursor:pointer;font-size:13px;font-weight:600}select{font-size:13px;padding:6px;border-radius:7px;border:1px solid var(--line);background:var(--card,white);max-width:100%}.chart{max-height:650px;overflow:auto;background:white;border-radius:10px;margin-top:9px}.chart img{display:block;max-width:100%;margin:auto}.zoom img{max-width:none}.line{margin:10px 0}a{color:inherit}.line button{font-size:12px;text-decoration:underline}
+@media(max-width:570px){.grid,.options{grid-template-columns:1fr;gap:9px}li button{min-height:32px;padding:4px 6px}.preview{min-height:0}nav{gap:4px}nav button{padding:6px;font-size:11px}}
+</style><main>
+<div class="sub">Flint 1.1　/　Model review</div>
+<h1>Earlier designs · live membership</h1>
+<p class="mut">Historical traces · unbookmarking is now allowed · Fictional posts · No live model or archive</p>
+<p><a href="snapshot/mocks/index.html">Explore the verified deadline and outcomes →</a></p><nav id="paths" aria-label="Failure path"></nav>
+<header><h2 id="heading"></h2><span class="mut" id="rule"></span></header>
+<div class="grid"><ol class="steps" id="steps"></ol>
+<section class="preview" aria-live="polite"><div class="cap"><span id="label"></span><span id="number"></span></div><div class="paper" id="screen"></div><div id="issue"></div>
+<div class="transport"><button id="prev">← Back</button><button id="play">Replay</button><button id="next">Next →</button></div></section></div>
+<header><h2>Historical alternatives · superseded by snapshots</h2></header>
+<div class="options">
+<section class="option"><b>A　Keep the question · Alternative</b><div class="mini" id="manual"></div><small>One more click. You decide whether to spend another inference request.</small></section>
+<section class="option"><b>B　Refresh automatically</b><div class="mini" id="auto"></div><small>One recheck for a material change. The original deadline stays fixed.</small></section>
+</div>
+<details><summary>Inspect the TLC charts and model results</summary><div class="line"><select id="chartChoice" aria-label="Model chart"></select><button id="zoom">Toggle full size</button></div><div class="mut" id="stat"></div><div class="chart"><img id="graph" alt="State transitions derived from TLC"></div></details>
+<p class="mut">Both alternatives stop old reads and discard late replies. A deliberate scope change always returns to the question for review.</p>
+</main>
+<script>
+const $=s=>document.getElementById(s)
+const paths=[
+['Post deleted','A deleted post comes back in an answer','5 + 7','Delete Maya’s post in another tab','Deleted source shown','The archive has removed the source, but the reply still quotes it.'],
+['Bookmark removed','A bookmarks-only answer uses an unsaved post','7','Remove Maya’s bookmark in another tab','Unsaved source shown','Maya’s post still exists. It no longer qualifies for this question.'],
+['Scope narrowed','The old request keeps reading','7','Switch to Bookmarked','Out-of-scope read','The interface changed scope. The previous request still fetched Leo’s unsaved post.']
+]
+let p=0,i=5,timer
+function paint(){
+ const d=paths[p],scope=p===2,all=scope&&i>=2&&i<4,err=i===5
+ const events=scope?['Start in Bookmarked','Open Ask Flint','Select Entire archive','Ask the question',d[3],'Flint reads Leo’s post']:['Start in Bookmarked','Open Ask Flint','Ask the question','Flint reads Maya’s post',d[3],'The old reply arrives']
+ $('paths').innerHTML=paths.map((v,j)=>'<button aria-pressed="'+(j===p)+'" onclick="selectPath('+j+')">'+v[0]+'</button>').join('')
+ $('heading').textContent=d[1];$('rule').textContent=(p===0?'Promises ':'Promise ')+d[2]
+ $('steps').innerHTML=events.map((s,j)=>'<li><button aria-pressed="'+(i===j)+'" onclick="jump('+j+')"><span class="num">'+j+'</span>'+s+'</button></li>').join('')
+ $('label').textContent=err?d[4]:(scope?['Collection','Question','Question','Searching','Question']:['Collection','Question','Searching','Original examined','Original examined'])[i]
+ $('number').textContent='Step '+i+' / 5'
+ let copy=err?scope?'Question ready. The original search is still running in the background.':'Maya reported that her 32k prompt fit after switching to an 8-bit cache. [1]':i===4?scope?'The visible scope now includes saved posts only.':p===0?'The local copy has been deleted. A reply is still on its way.':'The bookmark has been removed. A reply is still on its way.':i===3&&!scope?'One original examined · Maya Ito':i===(scope?3:2)?'Searching the selected archive…':'Review the scope before asking.'
+ $('screen').innerHTML=i===0?'<b>★ Bookmarked</b><p class="question">Maya Ito · Fjord Mini</p><div class="copy">The same 32k prompt fits with an 8-bit KV cache. I haven’t tested answer quality.</div>':'<div class="line" style="justify-content:space-between;margin:0"><b>✦ Ask Flint</b><span class="scope">'+(all?'Entire archive':'Bookmarked')+'</span></div><div class="question">What worked on a 4090 at 32k?</div><div class="copy">'+copy+'</div>'
+ $('issue').innerHTML=err?'<div class="danger">'+d[5]+'</div>':''
+ $('prev').disabled=!i;$('next').disabled=err
+ $('manual').innerHTML=scope?'Scope changed. Review your question.<strong>Ask in Bookmarked →</strong>':'Your sources changed. Your question is ready.<strong>Ask again →</strong>'
+ $('auto').innerHTML=scope?'Scope changed. Review your question.<strong>Ask in Bookmarked →</strong>':'Your sources changed. Checking again within Bookmarked…'
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Replay'}
+function jump(j){stop();i=Math.max(0,Math.min(j,5));paint()}
+function selectPath(j){p=j;jump(5)}
+$('prev').onclick=()=>jump(i-1);$('next').onclick=()=>jump(i+1)
+$('play').onclick=()=>{if(timer)return stop();i=0;paint();$('play').textContent='Pause';timer=setInterval(()=>{i++;paint();if(i===5)stop()},1250)}
+const charts=[['bounded/full','Former B · One retry','1,376 states · 10,908 transitions · all revised checks passed'],['ask/ask','Ask Flint · failures','794 states · 3 failing paths, each five steps'],['ask/full','Ask Flint · complete graph','794 states · 2,906 transitions · 10 display labels'],['retry/retry','A · Keep the question','462 states · all Ask checks passed'],['refresh/refresh','B · Refresh automatically','456 states · all Ask checks passed'],['capture/capture','Capture','46 states · promise 1 passed'],['inspect/inspect','Inspect','136 states · promises 2 and 3 passed'],['evidence/evidence','Source edits','454 states · local checks for 4, 5 and 6 passed']]
+const embedded={}
+$('chartChoice').innerHTML=charts.map(([key,title],n)=>'<option value="'+n+'">'+title+'</option>').join('')
+function graph(){const [key,label,stat]=charts[+$('chartChoice').value];$('stat').textContent=stat;$('graph').src=embedded[key]||key+'.svg';$('graph').alt=label}
+$('chartChoice').onchange=graph;$('zoom').onclick=()=>$('graph').parentElement.classList.toggle('zoom');paint();graph()
+</script></html>

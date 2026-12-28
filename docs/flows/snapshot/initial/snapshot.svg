@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pele pele-state" viewBox="0 0 729 609" width="729" height="609" style="max-width:100%;height:auto;--_bg:var(--pele-bg,#fff);--_fg:var(--pele-fg,#1f1f1f);--_m:var(--pele-muted,#6e6e6e);--_l:var(--pele-line,#1f1f1f);--_s:var(--pele-surface,#f3f3f3);--_a:var(--pele-surface-alt,#e6e6e6);--_b:var(--pele-border,#8a8a8a);--_c:var(--pele-accent,#5b7bd5);color:var(--_fg);--_tw:var(--pele-title-weight,bold);--_fm:var(--pele-font-mono,monospace);font:16px sans-serif;letter-spacing:normal;word-spacing:normal;text-transform:none;direction:ltr;font-family:var(--pele-font,sans-serif)" fill="var(--_fg)" role="graphics-document document" aria-roledescription="state"><style>
+.pele {
+  --pele-bg: #ffffff;
+  --pele-fg: #1c1c1c;
+  --pele-muted: #656565;
+  --pele-line: #808080;
+  --pele-surface: #fcfcfc;
+  --pele-surface-alt: #f1f1f1;
+  --pele-border: #c9c9c9;
+}
+.pele .blue rect { fill: #c3e0ff; }
+.pele .orange rect { fill: #f0d3bf; }
+.pele .purple rect { fill: #e3d5ff; }
+.pele .yellow rect { fill: #f0dcbf; }
+.pele .teal rect { fill: #bfe3df; }
+.pele .tan rect { fill: #e5d9ce; }
+.pele .pink rect { fill: #ffcbe6; }
+.pele .breaks rect {
+  fill: #ffecee !important;
+  stroke: #e72e3b !important;
+  stroke-width: 2.5px !important;
+}
+.pele .breaks text {
+  fill: #cd2834 !important;
+}
+.pele .mayBreak rect {
+  fill: #fff3e6 !important;
+  stroke: #e8730c !important;
+  stroke-width: 2.5px !important;
+}
+.pele .mayBreak text {
+  fill: #b85a06 !important;
+}
+.pele .bugPath rect {
+  stroke: #1680f3 !important;
+  stroke-width: 2.5px !important;
+}
+.pele .repeats rect {
+  stroke: #9b35d6 !important;
+  stroke-width: 2.5px !important;
+  stroke-dasharray: 6 3;
+}
+@media (prefers-color-scheme: dark) {
+  .pele {
+    --pele-bg: #1f1f1f;
+    --pele-fg: #f5f5f5;
+    --pele-muted: #acacac;
+    --pele-line: #939393;
+    --pele-surface: #121212;
+    --pele-surface-alt: #2c2c2c;
+    --pele-border: #4e4e4e;
+  }
+  .pele .blue rect { fill: #1b3857; }
+  .pele .orange rect { fill: #573117; }
+  .pele .purple rect { fill: #3c2e57; }
+  .pele .yellow rect { fill: #573d17; }
+  .pele .teal rect { fill: #174641; }
+  .pele .tan rect { fill: #3d3127; }
+  .pele .pink rect { fill: #57233e; }
+  .pele .breaks rect {
+    fill: #2e2021 !important;
+    stroke: #cf2b35 !important;
+  }
+  .pele .breaks text {
+    fill: #ff6463 !important;
+  }
+  .pele .mayBreak rect {
+    fill: #2e2619 !important;
+    stroke: #d0700f !important;
+  }
+  .pele .mayBreak text {
+    fill: #ffa257 !important;
+  }
+  .pele .bugPath rect {
+    stroke: #116dd2 !important;
+  }
+  .pele .repeats rect {
+    stroke: #9a3fcf !important;
+  }
+}
+</style><text class="pele-title" font-weight="var(--_tw)" text-anchor="middle" xml:space="preserve"><tspan x="364.5" y="25.6">Ask Flint · As of Proceed</tspan></text><g transform="translate(0,36)"><g class="pele-clusters"><g class="pele-cluster pele-state-composite" data-id="legend"><rect x="239.19" y="8" width="481.02" height="130" rx="10" fill="var(--_a)" fill-opacity="0.5" stroke="var(--_b)"/><path d="M239.19,44H720.22" fill="none" stroke="var(--_b)"/><text class="pele-cluster-label" x="479.7" y="31.6" text-anchor="middle">Legend</text></g></g><g class="pele-edges" fill="none" stroke="var(--_l)" stroke-linecap="round"><g class="pele-edge pele-transition" data-id="edge0"><path d="M192.19,138L192.19,175"/><path class="pele-marker" d="M192.19,182L188.83,174L195.55,174Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge1"><path d="M192.19,226L192.19,288"/><path class="pele-marker" d="M192.19,295L188.83,287L195.55,287Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge2"><path d="M192.19,339L192.19,401"/><path class="pele-marker" d="M192.19,408L188.83,400L195.55,400Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge3"><path d="M192.19,452L192.19,514"/><path class="pele-marker" d="M192.19,521L188.83,513L195.55,513Z" fill="var(--_l)" stroke="none"/></g><g class="pele-edge pele-transition" data-id="edge4"><path d="M300.25,535C326.25,527 326.25,559 306.94,553.06"/><path class="pele-marker" d="M300.25,551L308.88,550.14L306.91,556.56Z" fill="var(--_l)" stroke="none"/></g></g><g class="pele-edge-labels" font-size="14"><g class="pele-edge-label" data-id="edge1"><rect x="172.62" y="246.5" width="39.14" height="21" rx="3" fill="var(--_bg)"/><text x="192.19" y="261.9" text-anchor="middle">open</text></g><g class="pele-edge-label" data-id="edge2"><rect x="162.9" y="359.5" width="58.58" height="21" rx="3" fill="var(--_bg)"/><text x="192.19" y="374.9" text-anchor="middle">proceed</text></g><g class="pele-edge-label" data-id="edge3"><rect x="162.52" y="472.5" width="59.35" height="21" rx="3" fill="var(--_bg)"/><text x="192.19" y="487.9" text-anchor="middle">tool fails</text></g><g class="pele-edge-label" data-id="edge4"><rect x="332.25" y="532.5" width="46.14" height="21" rx="3" fill="var(--_bg)"/><text x="355.32" y="547.9" text-anchor="middle">delete</text></g></g><g class="pele-nodes"><g class="pele-node pele-state bugPath" data-id="s0" transform="translate(192.19,204)"><rect x="-51.12" y="-22" width="102.24" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Collection</text></g><g class="pele-node pele-state bugPath" data-id="s1" transform="translate(192.19,317)"><rect x="-48.02" y="-22" width="96.03" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Question</text></g><g class="pele-node pele-state bugPath" data-id="s2" transform="translate(192.19,430)"><rect x="-60.91" y="-22" width="121.82" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" x="0" y="5.6" text-anchor="middle">Investigating</text></g><g class="pele-node pele-state mayBreak bugPath" data-id="s3" transform="translate(192.19,543)"><rect x="-108.06" y="-22" width="216.11" height="44" rx="10" fill="var(--_s)" stroke="var(--_b)" style="fill:#fff3e6;stroke:#e8730c;stroke-width:2.5px;"/><text class="pele-label" style="fill:#b85a06;" x="0" y="5.6" text-anchor="middle">Explanation and next step</text></g><g class="pele-node pele-state-start" data-id="root_start" transform="translate(192.19,131)"><circle r="7" fill="var(--_l)"/></g><g class="pele-node pele-state mayBreak" data-id="lg0" transform="translate(363.22,91)"><rect x="-108.03" y="-31" width="216.06" height="62" rx="10" fill="var(--_s)" stroke="var(--_b)" style="fill:#fff3e6;stroke:#e8730c;stroke-width:2.5px;"/><text class="pele-label" style="fill:#b85a06;" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Breaks NoDeletedCitation</tspan><tspan x="0" y="16.1">in some cases</tspan></text></g><g class="pele-node pele-state bugPath" data-id="lg1" transform="translate(607.74,91)"><rect x="-96.48" y="-31" width="192.96" height="62" rx="10" fill="var(--_s)" stroke="var(--_b)"/><text class="pele-label" text-anchor="middle" xml:space="preserve"><tspan x="0" y="-4.9">Path to the</tspan><tspan x="0" y="16.1">NoDeletedCitation bug</tspan></text></g></g></g></svg>

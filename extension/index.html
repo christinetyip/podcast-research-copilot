@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Podcast Research Copilot · Superlinear</title>
+  <link rel="icon" href="fonts/superlinear.png">
+  <link rel="stylesheet" href="archive.css">
+  <script defer src="api.js"></script>
+  <script defer src="archive.js"></script>
+</head>
+<body>
+  <div class="strip"><div class="frame between"><span id="mode">Podcast Research Copilot</span><div class="actions" id="controls"></div></div></div>
+  <header class="frame masthead">
+    <button id="home" data-action="home" aria-label="Superlinear, episode ideas"><img src="fonts/superlinear.png" alt="">Superlinear</button>
+    <nav aria-label="Podcast research">
+      <button data-action="home">Episode ideas</button>
+      <button data-action="next">Next episode<span id="outlineCount"></span></button>
+      <button data-action="saved">Saved posts</button>
+    </nav>
+  </header>
+  <main class="frame" id="dash" tabindex="-1"><p role="status">Opening your research…</p></main>
+  <footer class="frame between"><span id="status" role="status"></span><div class="actions"><span id="recovery"></span><button data-action="refresh">Refresh</button></div></footer>
+  <dialog id="dialog" aria-labelledby="modalHeading"></dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,46 @@
+---
+title: "Ask Flint · Bounded refresh"
+---
+stateDiagram-v2
+  s0: Collection
+  s1: Question
+  s2: Investigating
+  s3: Explanation and next step
+  s4: Rechecking
+  s5: Answer
+  s6: Partial answer
+  [*] --> s0
+  s0 --> s1: open
+  s0 --> s0: sources change or unrelated post or ignore late reply
+  s1 --> s1: change scope or sources change or unrelated post or ignore late reply
+  s1 --> s0: return
+  s1 --> s2: ask
+  s2 --> s1: change scope
+  s2 --> s0: return
+  s2 --> s2: read or time advances or sources change or unrelated post or ignore late reply
+  s2 --> s3: tool fails or reply arrives or time advances
+  s2 --> s4: sources change
+  s2 --> s5: reply arrives
+  s2 --> s6: tool fails or reply arrives or time advances
+  s3 --> s1: change scope
+  s3 --> s0: return
+  s3 --> s2: ask
+  s3 --> s3: sources change or unrelated post or ignore late reply
+  s4 --> s1: change scope
+  s4 --> s0: return
+  s4 --> s3: reply arrives or tool fails or sources change or time advances
+  s4 --> s4: time advances or sources change or unrelated post or ignore late reply or read
+  s5 --> s1: change scope
+  s5 --> s0: return
+  s5 --> s2: ask
+  s5 --> s5: time advances or sources change or unrelated post or ignore late reply
+  s5 --> s4: sources change
+  s6 --> s1: change scope
+  s6 --> s0: return
+  s6 --> s2: ask
+  s6 --> s6: time advances or sources change or unrelated post or ignore late reply
+  s6 --> s4: sources change
+  s4 --> s5: reply arrives
+  s4 --> s6: tool fails or reply arrives or time advances
+  s5 --> s3: sources change
+  s6 --> s3: sources change

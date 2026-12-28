@@ -1,0 +1,54 @@
+---
+title: "Inspect a post"
+---
+stateDiagram-v2
+  s0: Feed
+  s1: Loading Theo
+  s2: Loading Nina
+  s3: Archive
+  s4: Offline
+  s5: Request failed
+  s6: Showing Nina
+  s7: Showing Theo
+  [*] --> s0
+  s0 --> s1: you inspect theo
+  s0 --> s2: you inspect nina
+  s0 --> s4: you inspect theo or you inspect nina
+  s1 --> s3: you open the archive
+  s1 --> s0: the post leaves the feed or you close the panel
+  s1 --> s4: the desktop sleeps
+  s1 --> s5: the theo request fails
+  s1 --> s7: the theo reply arrives
+  s1 --> s2: you inspect nina
+  s2 --> s5: the nina request fails
+  s2 --> s6: the nina reply arrives
+  s2 --> s3: you open the archive
+  s2 --> s0: the post leaves the feed or you close the panel
+  s2 --> s4: the desktop sleeps
+  s2 --> s1: you inspect theo
+  s3 --> s1: you return to x
+  s4 --> s1: the desktop wakes
+  s4 --> s3: you open the archive
+  s4 --> s0: the post leaves the feed or you close the panel
+  s4 --> s5: the theo request fails or the nina request fails
+  s5 --> s0: the post leaves the feed or you close the panel
+  s5 --> s1: you inspect theo
+  s5 --> s2: you inspect nina
+  s5 --> s3: you open the archive
+  s6 --> s0: the post leaves the feed or you close the panel
+  s6 --> s1: you inspect theo
+  s6 --> s2: you inspect nina
+  s6 --> s3: you open the archive
+  s7 --> s0: the post leaves the feed or you close the panel
+  s7 --> s1: you inspect theo
+  s7 --> s2: you inspect nina
+  s7 --> s3: you open the archive
+  s3 --> s2: you return to x
+  s4 --> s2: the desktop wakes
+  s3 --> s4: you return to x
+  s3 --> s5: you return to x
+  s5 --> s4: you inspect theo or you inspect nina
+  s3 --> s6: you return to x
+  s6 --> s4: you inspect theo or you inspect nina
+  s3 --> s7: you return to x
+  s7 --> s4: you inspect theo or you inspect nina

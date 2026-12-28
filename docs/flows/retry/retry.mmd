@@ -1,0 +1,40 @@
+---
+title: "Keep question and offer retry"
+---
+stateDiagram-v2
+  s0: Collection
+  s1: Question
+  s2: Searching
+  s3: Unavailable
+  s4: Original examined
+  s5: Partial answer
+  s6: Changed
+  s7: Answer
+  [*] --> s0
+  s0 --> s1: you open ask
+  s1 --> s0: you return
+  s1 --> s2: you ask
+  s2 --> s3: the request fails or the request times out
+  s2 --> s4: flint reads maya or flint reads leo
+  s2 --> s5: the reply arrives
+  s2 --> s6: another tab deletes maya or another tab unbookmarks maya
+  s2 --> s0: you return
+  s2 --> s1: you widen scope or you narrow scope
+  s2 --> s7: the reply arrives
+  s3 --> s2: you ask
+  s3 --> s0: you return
+  s4 --> s6: another tab deletes maya or another tab unbookmarks maya
+  s4 --> s7: the reply arrives
+  s4 --> s3: the request fails or the request times out
+  s4 --> s0: you return
+  s4 --> s1: you widen scope or you narrow scope
+  s5 --> s0: you return
+  s5 --> s1: you widen scope or you narrow scope
+  s5 --> s6: another tab deletes maya or another tab unbookmarks maya
+  s6 --> s0: you return
+  s6 --> s1: you widen scope or you narrow scope
+  s6 --> s2: you ask
+  s7 --> s0: you return
+  s7 --> s1: you widen scope or you narrow scope
+  s7 --> s6: another tab deletes maya or another tab unbookmarks maya
+  s4 --> s5: the reply arrives

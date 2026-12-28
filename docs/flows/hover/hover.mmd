@@ -1,0 +1,30 @@
+---
+title: "Intentional hover"
+---
+stateDiagram-v2
+  s0: Feed
+  s1: Countdown
+  s2: Saving#8230;
+  s3: #10003; Previously saved
+  s4: Couldn#8217;t save
+  s5: Saved #183; Analyzing#8230;
+  s6: Saved #183; Analysis pending
+  s7: #10003; Saved
+  [*] --> s0
+  s0 --> s1: Hover
+  s0 --> s2: Shortcut
+  s1 --> s0: Cancel or ChangeSource or Delete
+  s1 --> s2: Commit or Shortcut
+  s2 --> s4: Reject
+  s2 --> s0: Close or Delete
+  s2 --> s3: Receipt
+  s3 --> s0: Delete or Close
+  s4 --> s2: Retry
+  s4 --> s0: Close or Delete
+  s2 --> s5: Receipt
+  s5 --> s0: Delete or Close
+  s5 --> s6: Offline
+  s5 --> s7: Finish
+  s6 --> s0: Delete or Close
+  s2 --> s7: Receipt
+  s7 --> s0: Delete or Close

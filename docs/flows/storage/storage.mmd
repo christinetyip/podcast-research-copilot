@@ -1,0 +1,21 @@
+---
+title: "Recover a saved post"
+---
+stateDiagram-v2
+  s0: Saved
+  s1: Removed
+  s2: Indexed
+  s3: Analysis ready
+  s4: Ready
+  [*] --> s0
+  s0 --> s1: Remove
+  s0 --> s2: Index
+  s0 --> s3: Publish analysis
+  s2 --> s1: Remove
+  s2 --> s0: Update post
+  s3 --> s1: Remove
+  s3 --> s0: Update post
+  s3 --> s4: Index
+  s2 --> s4: Publish analysis
+  s4 --> s1: Remove
+  s4 --> s0: Update post

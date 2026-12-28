@@ -1,0 +1,16 @@
+---
+title: "The same post across views"
+---
+stateDiagram-v2
+  s0: Feed
+  s1: Countdown
+  s2: Preview
+  s3: Refresh this tab
+  [*] --> s0
+  s0 --> s1: Hover
+  s1 --> s0: Reload or Option + X or Back or Forward or Update or Cancel
+  s1 --> s2: 0.5 s
+  s0 --> s3: Hover or Option + X
+  s2 --> s0: Reload or Option + X or Back or Forward or Update or Cancel or 1.5 s
+  s2 --> s1: Edit
+  s3 --> s0: Reload or Back or Forward

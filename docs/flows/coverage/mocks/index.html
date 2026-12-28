@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flint · Reference layout check</title><link rel="stylesheet" href="../../checks.css">
+<main><small>Flint &nbsp; / &nbsp; Verification · Synthetic examples</small>
+<h1>Reference layout check</h1><p>Examples of release check outcomes. This check runs outside the extension.</p>
+<div class="layout"><div><section><h2>Checking</h2><article><b>4 of 7 views verified</b><p>Home · Following · Trending · Search</p><footer>Next up &nbsp; Profile, standalone, embedded</footer></article><p>The list of required views is independent of the parser.</p></section>
+<section><h2>Blocked</h2><article><b>Trending missing</b><p>The public test post showed no countdown.</p><footer>Stop the release check</footer></article><p>An omitted case or a missing author, countdown or save fails the check.</p></section>
+<section><h2>Passed</h2><article><b>7 of 7 views verified</b><p>One post ID · One author · One archived row</p><footer>Continue to navigation and recovery checks</footer></article><p>Begin every new run with empty results.</p></section>
+</div>
+<aside><h2>Verified transitions</h2><div><img src="../coverage.svg" alt="Reference layout check state diagram"></div>
+<p><a href="../coverage.svg">Full size diagram</a> · <a href="../report.md">TLC report</a> · <a href="../coverage.qnt">Model</a></p>
+<p>The chart groups states that share a screen. Changes that stay on one screen still count toward the verification.</p></aside></div></main></html>

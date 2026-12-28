@@ -1,0 +1,38 @@
+---
+title: "Ask Flint"
+---
+stateDiagram-v2
+  state "Legend" as legend {
+    lg0: Breaks NoDeletedCitation or ScopeAtAnswer or ScopeAtRead
+    lg1: Path to the NoDeletedCitation or ScopeAtAnswer or ScopeAtRead bug
+  }
+  class lg0 breaks
+  class lg1 bugPath
+  s0: Collection
+  s1: Question
+  s2: Searching
+  s3: Original examined
+  s4: Deleted source shown
+  s5: Unsaved source shown
+  s6: Out-of-scope read
+  [*] --> s0
+  s0 --> s1: you open ask
+  s1 --> s1: you widen scope
+  s1 --> s2: you ask
+  s2 --> s3: flint reads maya
+  s3 --> s3: another tab deletes maya or another tab unbookmarks maya
+  s2 --> s1: you narrow scope
+  s3 --> s4: the reply arrives
+  s3 --> s5: the reply arrives
+  s1 --> s6: flint reads leo
+  classDef breaks fill:#ffecee,stroke:#e72e3b,stroke-width:2.5px,color:#cd2834
+  class s0 bugPath
+  class s1 bugPath
+  class s2 bugPath
+  class s3 bugPath
+  class s4 breaks
+  class s4 bugPath
+  class s5 breaks
+  class s5 bugPath
+  class s6 breaks
+  class s6 bugPath

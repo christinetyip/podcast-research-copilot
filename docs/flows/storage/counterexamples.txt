@@ -1,0 +1,33 @@
+CatchesUp TLC's counterexample is in tlc-CatchesUp.out. It has 6 steps:
+0. Saved
+1. Fill: Saved
+2. Analysis write blocked: Saved · analysis stopped · full · v1 · claim 0 · vector 0 · stopped · work
+3. Free: Saved · analysis stopped · writable · v1 · claim 0 · vector 0 · stopped · work
+4. Update post: Saved · analysis stopped · writable · v2 · claim 0 · vector 0 · stopped · work
+5. Read: Saved · analysis stopped · writable · v2 · claim 0 · vector 2 · stopped · work
+6. Index: Indexed · analysis stopped · writable · v2 · claim 0 · vector 0 · stopped · work
+The run stops in "Indexed · analysis stopped · writable · v2 · claim 0 · vector 0 · stopped · work" forever.
+CurrentOnly The shortest path has 3 steps:
+0. Saved
+1. Claim: Saved
+2. Update post: Saved
+3. Publish analysis: Analysis ready
+CatchesUp TLC's counterexample is in tlc-CatchesUp.out. It has 7 steps:
+0. Saved
+1. Read: Saved
+2. Update post: Saved
+3. Claim: Saved
+4. Fill: Saved
+5. Index write blocked: Saved · index stopped · full · v2 · claim 2 · vector 1 · work · stopped
+6. Free: Saved · index stopped · writable · v2 · claim 2 · vector 1 · work · stopped
+7. Publish analysis: Analysis ready · index stopped · writable · v2 · claim 0 · vector 1 · work · stopped
+The run stops in "Analysis ready · index stopped · writable · v2 · claim 0 · vector 1 · work · stopped" forever.
+CurrentOnly The shortest path has 3 steps:
+0. Saved
+1. Read: Saved
+2. Update post: Saved
+3. Index: Indexed
+Retained The shortest path has 2 steps:
+0. Saved
+1. Fill: Saved
+2. Analysis write blocked: Removed

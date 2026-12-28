@@ -1,0 +1,74 @@
+---
+title: "A saved post gets a podcast decision"
+---
+stateDiagram-v2
+  s0: Analyze with suggestions
+  s1: Check #183; background
+  s2: Check #183; echo
+  s3: Check #183; invalid
+  s4: Check #183; linked
+  s5: Check #183; novel
+  s6: Removed
+  s7: Superseded
+  s8: Saved #183; analysis failed
+  s9: Ready #183; background
+  s10: Ready #183; linked
+  s11: Ready #183; novel
+  s12: Discard copied question
+  s13: Analyze without suggestions
+  s14: Recheck #183; background
+  s15: Recheck #183; echo
+  s16: Recheck #183; invalid
+  s17: Recheck #183; novel
+  [*] --> s0
+  s0 --> s1: Flint replies
+  s0 --> s2: Flint replies
+  s0 --> s3: Flint replies
+  s0 --> s4: Flint replies
+  s0 --> s5: Flint replies
+  s0 --> s6: Edit or remove
+  s0 --> s7: Edit or remove
+  s1 --> s6: Edit or remove
+  s1 --> s7: Edit or remove
+  s1 --> s9: Validate
+  s2 --> s6: Edit or remove
+  s2 --> s7: Edit or remove
+  s2 --> s12: Validate
+  s3 --> s6: Edit or remove
+  s3 --> s7: Edit or remove
+  s3 --> s8: Validate
+  s4 --> s6: Edit or remove
+  s4 --> s7: Edit or remove
+  s4 --> s10: Validate
+  s5 --> s6: Edit or remove
+  s5 --> s7: Edit or remove
+  s5 --> s11: Validate
+  s8 --> s6: Edit or remove
+  s8 --> s7: Edit or remove
+  s9 --> s6: Edit or remove
+  s9 --> s7: Edit or remove
+  s10 --> s6: Edit or remove
+  s10 --> s7: Edit or remove
+  s11 --> s6: Edit or remove
+  s11 --> s7: Edit or remove
+  s12 --> s13: Retry once
+  s12 --> s6: Edit or remove
+  s12 --> s7: Edit or remove
+  s13 --> s14: Flint replies
+  s13 --> s15: Flint replies
+  s13 --> s16: Flint replies
+  s13 --> s17: Flint replies
+  s13 --> s6: Edit or remove
+  s13 --> s7: Edit or remove
+  s14 --> s6: Edit or remove
+  s14 --> s7: Edit or remove
+  s14 --> s9: Validate
+  s15 --> s6: Edit or remove
+  s15 --> s7: Edit or remove
+  s15 --> s8: Validate
+  s16 --> s6: Edit or remove
+  s16 --> s7: Edit or remove
+  s16 --> s8: Validate
+  s17 --> s6: Edit or remove
+  s17 --> s7: Edit or remove
+  s17 --> s11: Validate

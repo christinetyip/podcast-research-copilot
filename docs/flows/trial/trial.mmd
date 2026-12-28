@@ -1,0 +1,27 @@
+---
+title: "Switching between live inference and replay"
+---
+stateDiagram-v2
+  s0: Recorded
+  s1: Queued
+  s2: Busy
+  s3: Analyzed
+  s4: Unavailable
+  s5: Queued #183; old reply pending
+  s6: Recorded #183; old reply pending
+  [*] --> s0
+  s0 --> s1: start live
+  s1 --> s0: choose replay
+  s1 --> s2: claim
+  s2 --> s3: reply
+  s2 --> s4: failure
+  s2 --> s5: start live
+  s2 --> s6: choose replay
+  s3 --> s0: choose replay
+  s3 --> s1: start live
+  s4 --> s0: choose replay
+  s4 --> s1: retry or start live
+  s5 --> s1: failure or reply
+  s5 --> s6: choose replay
+  s6 --> s0: failure or reply
+  s6 --> s5: start live

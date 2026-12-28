@@ -1,0 +1,49 @@
+---
+title: "Ask Flint · As of Proceed"
+---
+stateDiagram-v2
+  s0: Collection
+  s1: Question
+  s2: Investigating
+  s3: Reviewing originals
+  s4: Explanation and next step
+  s5: Source removed
+  s6: Answer
+  s7: Partial answer
+  [*] --> s0
+  s0 --> s1: open
+  s0 --> s0: archive updates or delete or ignore late reply
+  s1 --> s0: close
+  s1 --> s1: change scope or archive updates or delete or ignore late reply
+  s1 --> s2: proceed
+  s2 --> s0: close
+  s2 --> s1: stop or change scope
+  s2 --> s3: read
+  s2 --> s4: tool fails or reply arrives or time advances
+  s2 --> s2: time advances or archive updates or delete or ignore late reply
+  s2 --> s5: delete
+  s3 --> s0: close
+  s3 --> s1: stop or change scope
+  s3 --> s6: reply arrives
+  s3 --> s7: tool fails or reply arrives or time advances
+  s3 --> s3: time advances or archive updates or delete or read or ignore late reply
+  s3 --> s5: delete
+  s4 --> s0: close
+  s4 --> s1: change scope
+  s4 --> s2: proceed
+  s4 --> s4: archive updates or ignore late reply or delete
+  s4 --> s5: delete
+  s5 --> s0: close
+  s5 --> s1: change scope
+  s5 --> s2: proceed
+  s5 --> s5: archive updates or ignore late reply or delete
+  s6 --> s0: close
+  s6 --> s1: change scope
+  s6 --> s2: proceed
+  s6 --> s6: archive updates or delete or ignore late reply
+  s6 --> s5: delete
+  s7 --> s0: close
+  s7 --> s1: change scope
+  s7 --> s2: proceed
+  s7 --> s7: archive updates or ignore late reply or delete
+  s7 --> s5: delete

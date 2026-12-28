@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Podcast Research Copilot · Demo feed</title>
+  <link rel="stylesheet" href="feed.css">
+  <script defer src="api.js"></script>
+  <script defer src="panel.js"></script>
+  <script defer src="feed.js"></script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div>
+        <strong>Podcast Research Copilot</strong>
+        <span id="mode">Demo · Synthetic X feed</span>
+      </div>
+      <a href="index.html?demo=1">Episode ideas ↗</a>
+    </div>
+  </header>
+  <main>
+    <div class="intro">
+      <div class="order">
+        <button id="forYou" aria-pressed="true">For you</button>
+        <button id="latest" aria-pressed="false">Latest</button>
+      </div>
+      <span class="mouse">Hover for 2 seconds or press <kbd>⌥ X</kbd></span>
+      <span class="touch">Tap a post to inspect it</span>
+    </div>
+    <div id="status" role="status">Loading demo posts…</div>
+    <button id="retry" hidden>Reconnect archive</button>
+    <div id="posts"></div>
+  </main>
+</body>
+</html>

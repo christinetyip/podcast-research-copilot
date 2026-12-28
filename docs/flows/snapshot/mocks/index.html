@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ask Flint · One question, one snapshot</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:32px 5%;max-width:1450px;background:#f7f8fc;font:15px/1.5 system-ui;color:#222337}small,aside,footer{font-size:13px;color:#666880}h1{font-size:clamp(24px,3vw,38px);letter-spacing:-.05em;margin:8px 0}main{display:grid;grid-template-columns: minmax(330px,1fr) 1.15fr;gap:26px;align-items:start}header{margin-bottom:22px}
+aside{position:sticky;top:15px}img{width:100%;display:block;max-height:73vh;object-fit:contain;background:white;margin-top:8px;border:1px solid #e4e6f4;border-radius:17px}
+nav,section{display:flex;flex-wrap:wrap;gap:6px;align-items:center}nav{margin-top:16px}button{cursor:pointer;border:1px solid #dedff1;background:white;color:#504588;border-radius:9px;padding:8px 12px;font:600 13px system-ui}button:hover,button[aria-pressed=true],.primary{background:#6547c6;color:white;border-color:#6547c6}article{background:white;border:1px solid #e0e1ee;border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 6px 15px #36347305}h2{font-size:17px;letter-spacing:-.02em;margin:0 0 11px}p{margin:10px 0}strong,a{color:#5d43b7}footer{margin-top:11px}progress{width:100%;height:6px;accent-color:#6742ca}#explain{margin:12px 0 0;color:#575874}section{margin-top:14px}article small{float:right}blockquote{margin:12px 0;padding-left:13px;border-left:3px solid #ddd7f9;color:#535379} @media(max-width:760px){main{grid-template-columns:1fr}aside{position:static}body{padding:18px}}
+</style>
+<header><small>MY X ARCHIVE　/　ASK FLINT　 ·　 Synthetic walkthrough</small>
+<h1>One question. One snapshot.</h1>
+Choose what happens after you ask about Fjord Mini. The clock below is illustrative.
+<nav id="paths"></nav><p id="explain"></p></header>
+<main><div id="frames"></div><aside>Verified flow · 3,672 states grouped into 8 screens
+<a href="../full.svg"><img src="../full.svg" alt="Full TLC state graph grouped by screen"></a>
+<footer>Open the chart at full size. The diagram groups paths for display only.</footer></aside></main>
+<script>
+const frames={
+ c:['Collection','','Fjord Mini · 2 originals','Ask Flint'],
+ q:['Question','','Would you test the 32k setting on a 4090?','Entire archive|Bookmarked|Proceed|Close'],
+ w:['Investigating','60s left','Selecting evidence as of 10:34:12…','Entire archive|Bookmarked|Stop|Close'],
+ r:['Reviewing originals','15s left','Checking Maya’s original report as of 10:34:12.','Entire archive|Bookmarked|Stop|Close'],
+ a:['Answer','1 of 1 examined','Sources as of 10:34:12<blockquote>Maya · The default cache ran out of memory at 32k.</blockquote>Try a shorter prompt before committing to this setup.','Entire archive|Bookmarked|Close|Proceed'],
+ p:['Partial answer','Time limit','1 of 2 examined as of 10:34:12. Synthesis did not finish.<blockquote>Maya · The default cache failed at 32k.</blockquote>Read the original or ask about just this test.','Entire archive|Bookmarked|Close|Proceed'],
+ x:['Source removed','Stopped','A source was deleted. Review the remaining sources and press Proceed to ask again.','Entire archive|Bookmarked|Close|Proceed'],
+ t:['Explanation and next step','Stopped','No current evidence was ready. Narrow the question or try again when Flint is available.','Entire archive|Bookmarked|Close|Proceed']
+}
+const paths=[
+['Bookmark removed','wra','Maya was bookmarked when you pressed Proceed. Removing her bookmark leaves this answer intact and excludes her from your next Bookmarked question.'],
+['New report','wra','The popover now shows a follow-up about a smaller cache. This answer uses the earlier report. Proceed again to include updates.'],
+['Delete source','wrx','Maya’s original is explicitly deleted. Its contribution is removed, even if a reply arrives later.'],
+['Tool failure then deletion','wtx','No originals were read. The investigation releases its selection. A subsequent deletion cannot leave any eligible stale ID.'],
+['Time limit','wrp','Time runs out after one of two originals. Only that report is safe to show.'],
+['Change scope','wq','Choosing Bookmarked cancels the old request and preserves the question.'],
+['From the archive','cqwa','An explicit submission starts a fresh budget.']
+]
+let route=0
+function show(i,sequence=paths[i][1]){
+route=i
+document.querySelector('#paths').innerHTML=paths.map(([name],j)=>'<button aria-pressed="'+(i===j)+'" onclick="show('+j+')">'+name+'</button>').join('')
+document.querySelector('#explain').textContent=paths[i][2]
+document.querySelector('#frames').innerHTML=[...sequence].map(k=>{
+const [title,status,copy,buttons]=frames[k]
+return '<article><small>'+status+'</small><h2>'+title+'</h2><p>'+copy+'</p>'+('wr'.includes(k)?'<progress aria-label="Pending"></progress>':'')+'<section>'+buttons.split('|').map(b=>'<button class="'+(b==='Proceed'||b==='Ask Flint'?'primary':'')+'" data-name="'+b+'">'+b+'</button>').join('')+'</section></article>'
+}).join('')
+}
+document.querySelector('#frames').onclick=e=>{
+const b=e.target.dataset.name
+if(b)show(route,b==='Close'?'c':b==='Proceed'?'w':'q')
+}
+show(0)
+</script></html>

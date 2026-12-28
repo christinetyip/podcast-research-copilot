@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flint · Save and recover</title><link rel="stylesheet" href="../../checks.css">
+<main><small>Flint &nbsp; / &nbsp; Verification · Synthetic examples</small>
+<h1>Save and recover</h1><p>The archive retains an intentional save through a temporary interruption. Only a current analysis can appear.</p>
+<div class="layout"><div><section><h2>Feed</h2><article><strong>Maya</strong> &nbsp; @maya<p>I measured 22 ms at 4K. The first run was slower.</p></article><p>Start before saving or after removing a post.</p></section>
+<section><h2>Saved</h2><article><b>✦ Waiting for Flint… · @maya</b><p>Post saved. Analysis is queued and retries automatically if the connection drops.</p><footer>✓ Saved · Analysis pending</footer></article><p>The local write has succeeded.</p></section>
+<section><h2>Analyzing</h2><article><b>✦ Flint is analyzing… · @maya</b><p>Post saved. Extracting findings and caveats.</p><footer>✓ Saved · Analyzing…</footer></article><p>A worker holds a claim for this version only.</p></section>
+<section><h2>Waiting</h2><article><b>✦ Waiting for Flint… · @maya</b><p>Post saved. Analysis is queued and retries automatically if the connection drops.</p><footer>✓ Saved · Analysis pending</footer></article><p>A temporary failure returns the source to the queue. The next attempt waits up to 60 seconds before starting.</p></section>
+<section><h2>Ready</h2><article><b>✦ Live Flint · @maya</b><p><strong>Flint’s take</strong><br>Separate the first run from the 22 ms measurement before comparing the two setups.</p><footer>✓ Saved</footer></article><p>An obsolete reply after expansion, removal or recapture cannot supply this result.</p></section>
+</div>
+<aside><h2>Verified transitions</h2><div><img src="../recovery.svg" alt="Save and recover state diagram"></div>
+<p><a href="../recovery.svg">Full size diagram</a> · <a href="../report.md">TLC report</a> · <a href="../recovery.qnt">Model</a></p>
+<p>The chart groups states that share a screen. Changes that stay on one screen still count toward the verification.</p></aside></div></main></html>

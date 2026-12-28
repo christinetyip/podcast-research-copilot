@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flint · Before a post is saved</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fb;color:#171c32;font:15px/1.5 system-ui,sans-serif}
+main{width:min(1460px,94%);margin:38px auto}h1{font-size:clamp(28px,3.8vw,48px);letter-spacing:-.05em;margin:8px 0}
+h2{font-size:19px;letter-spacing:-.025em}p{color:#535d74;margin:8px 0 20px}
+a,b{color:#5342c7}small{font-size:12px;letter-spacing:.11em;text-transform:uppercase;font-weight:650;color:#594ccb}
+.layout{display:grid;grid-template-columns:minmax(380px,1fr) 1.15fr;gap:4%}
+aside{min-width:0;position:sticky;top:24px;align-self:start}aside div{border:1px solid #dfe3ef;background:white;border-radius:16px;overflow:auto}
+aside img{display:block;width:100%;min-width:1060px}aside p{font-size:14px}
+section{margin-bottom:34px}.x{color:#f3f5f6;background:#050505;border-radius:17px;padding:22px;display:flex;gap:13px;min-height:188px;position:relative;font-size:16px}
+.face{background:linear-gradient(140deg,#cc8775,#702f55);border-radius:50%;width:43px;line-height:43px;text-align:center;flex:none;font-weight:bold}
+.name{font-weight:bold}.name span,.actions{color:#9ba0a7;font-weight:400}.actions{margin-top:15px;word-spacing:20px;font-size:13px}
+.tip{font-weight:550;letter-spacing:0;position:absolute;bottom:15px;left:50%;transform:translateX(-50%);background:#28213f;color:white;box-shadow:0 2px 9px #11193633;padding:10px 15px;border-radius:12px;max-width:92%;width:max-content;font-size:14px}
+.cue{font-size:12px;display:flex;align-items:center;gap:7px;bottom:31px;border:1px solid #ffffff44;border-radius:30px;padding:6px 11px}.cue i{display:block;width:15px;height:15px;border-radius:50%;background:conic-gradient(#c0afff 64%,#ffffff36 0);mask:radial-gradient(transparent 42%,black 46%)}
+@media(max-width:850px){.layout{display:flex;flex-direction:column-reverse}aside{position:static;width:100%}.x{min-height:220px}}
+</style>
+<main><small>Flint &nbsp; / &nbsp; Interaction study &nbsp; · &nbsp; Synthetic examples</small>
+<h1>Before a post is saved</h1>
+<p>Move onto public post text or use Option + X. The archive stays unchanged until an intentional save.</p>
+<div class="layout"><div id="frames"></div>
+<aside><h2>Verified transitions</h2><div><img src="../recognition.svg" alt="Flow diagram for Feed, Countdown and both shortcut messages"></div>
+<p>Scroll sideways to read the chart. Each frame groups page types, card layouts, timer states and source checks that look the same.</p>
+<h2>What makes a miss visible?</h2>
+<p>A known public post on Trending must move from Feed to Countdown. If the screen stays on Feed, the test fails even when Flint found zero posts.</p>
+<p>The check ends when Flint hands the source to the <a href="../../hover/README.md">save flow</a>. A preview at 0.3 seconds can reach the private desktop. A 1.5-second hover or Option + X commits the save.</p></aside></div></main>
+<script>
+for(const [title,tip,copy] of [
+ ['Feed','','A public post on Trending. No gesture yet.'],
+ ['Countdown','<i></i>Save &amp; open · @maya · Esc to cancel','Moving onto the text starts the timer for Maya. Scrolling cancels it.'],
+ ['Unsupported page','Flint is unavailable on this page. Open a public post to inspect it.','Option + X on a page where capture is disabled.'],
+ ['Unverified post','Flint couldn’t verify this post. Try opening the original post.','Option + X when the card has conflicting authors or text.']
+]){
+ document.querySelector('#frames').insertAdjacentHTML('beforeend',`<section><h2>${title}</h2><div class="x"><div><div class="face">M</div></div><div><div class="name">Maya <span>@maya · 4h</span></div>I built a browser in Blood. It takes screenshots without Chromium.<div class="actions">◯ 12 ⇄ 23 ♡ 125</div></div>${tip?'<div class="tip '+(title==='Countdown'?'cue':'')+'">'+tip+'</div>':''}</div><p>${copy}</p></section>`)
+}
+</script></html>

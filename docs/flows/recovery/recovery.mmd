@@ -1,0 +1,22 @@
+---
+title: "Save and recover"
+---
+stateDiagram-v2
+  s0: Feed
+  s1: Saved
+  s2: Analyzing
+  s3: Ready
+  s4: Waiting
+  [*] --> s0
+  s0 --> s1: Save
+  s1 --> s0: Remove
+  s1 --> s2: Analyze
+  s2 --> s0: Remove
+  s2 --> s1: Save
+  s2 --> s4: Offline
+  s2 --> s3: Result
+  s3 --> s0: Remove
+  s3 --> s1: Save
+  s4 --> s0: Remove
+  s4 --> s1: Save
+  s4 --> s2: Analyze
