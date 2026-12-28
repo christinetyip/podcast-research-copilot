@@ -34,7 +34,7 @@ TLC checks the model. Chromium tests exercise the extension on synthetic X layou
 
 ## Repeat from the project root
 
-Use the [Flow Promises environment](../README.md#recheck) and [browser setup](../../../README.md). Run compiler jobs sequentially.
+Use the [Flow Promises environment](../README.md#recheck) and [browser setup](../../../VERIFICATION.md#repeat-the-checks). Run compiler jobs sequentially.
 
 ```sh
 python3 docs/flows/check.py

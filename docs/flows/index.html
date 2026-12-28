@@ -61,8 +61,7 @@ function selectPath(j){p=j;jump(5)}
 $('prev').onclick=()=>jump(i-1);$('next').onclick=()=>jump(i+1)
 $('play').onclick=()=>{if(timer)return stop();i=0;paint();$('play').textContent='Pause';timer=setInterval(()=>{i++;paint();if(i===5)stop()},1250)}
 const charts=[['bounded/full','Former B · One retry','1,376 states · 10,908 transitions · all revised checks passed'],['ask/ask','Ask Flint · failures','794 states · 3 failing paths, each five steps'],['ask/full','Ask Flint · complete graph','794 states · 2,906 transitions · 10 display labels'],['retry/retry','A · Keep the question','462 states · all Ask checks passed'],['refresh/refresh','B · Refresh automatically','456 states · all Ask checks passed'],['capture/capture','Capture','46 states · promise 1 passed'],['inspect/inspect','Inspect','136 states · promises 2 and 3 passed'],['evidence/evidence','Source edits','454 states · local checks for 4, 5 and 6 passed']]
-const embedded={}
-$('chartChoice').innerHTML=charts.map(([key,title],n)=>'<option value="'+n+'">'+title+'</option>').join('')
-function graph(){const [key,label,stat]=charts[+$('chartChoice').value];$('stat').textContent=stat;$('graph').src=embedded[key]||key+'.svg';$('graph').alt=label}
+$('chartChoice').innerHTML=charts.map(([,title],n)=>'<option value="'+n+'">'+title+'</option>').join('')
+function graph(){const [key,label,stat]=charts[+$('chartChoice').value];$('stat').textContent=stat;$('graph').src=key+'.svg';$('graph').alt=label}
 $('chartChoice').onchange=graph;$('zoom').onclick=()=>$('graph').parentElement.classList.toggle('zoom');paint();graph()
 </script></html>

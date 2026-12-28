@@ -1,6 +1,6 @@
 # Run Podcast Research Copilot
 
-[Back to the project](../README.md) · [Download the standalone replay](https://github.com/christinetyip/podcast-research-copilot/releases/download/v1.0.0/Podcast-Research-Copilot.html)
+[Back to the project](../README.md) · [Download the standalone replay](https://github.com/christinetyip/podcast-research-copilot/releases/download/v1.0.1/Podcast-Research-Copilot.html)
 
 ## No installation
 

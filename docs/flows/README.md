@@ -1,65 +1,43 @@
-# Formal design review
+# What the models check
 
-[Recognition before saving](recognition/README.md) · [Intentional hover and early analysis](hover/README.md) · [Saved answers](saved/README.md)
+Start with [hover cancellation](hover/README.md). Flint can already be working when the pointer leaves a post. The [model](hover/hover.qnt) asks whether that work can leak into the archive. The [Python test](../../tests/test_preview.py) switches to a second post mid-request and checks the actual SQLite records. The [Chromium test](../../tests/hover_scroll.py) scrolls a card out from under a stationary pointer.
 
-## Copied pitch suggestions
-
-[Validate a model reply before publishing it](proposal/README.md) covers an online worker receiving an unusable answer. The [connection model](recovery/recovery.qnt) assumes that an online reply succeeds. The [editorial model](editorial/Editorial.tla) begins with a decision already made. The proposal check covers the gap between them.
-
-## Temporary storage outages
-
-[Automatic recovery after a failed local write](storage/README.md) covers confirmed posts awaiting analysis or search indexing. A lost desktop connection and a blocked local database are independent failures. The new check exercises both workers, including writes that arrive after an edit or removal.
+The distinction matters. A correct state machine can still receive the wrong input. On Trending, a missing route prevented the countdown from starting. The hover model assumed the post had already been recognized. The [recognition model](recognition/README.md) and [browser regressions](../../tests/timeline_regressions.py) now cover that earlier step.
 
 ## Capture release check
 
-The eight follow-up promises passed across 541 states and 5,558 transitions in three additional models. Each injected regression produced its expected counterexample. These results are separate from the earlier recognition check.
+Run `python3 tests/check_capture.py` from the repository root after [browser setup](../../VERIFICATION.md#repeat-the-checks). The command uses temporary profiles and synthetic posts. It needs no model or X account.
 
-- [Across views, navigation, edits and updates](continuity/README.md) covers 6, 8, 9 and 12.
-- [Required layout coverage](coverage/README.md) covers 7.
-- [Expansion, removal and offline recovery](recovery/README.md) covers 10, 11 and 13.
+| Question | Model and result | Implementation test |
+|---|---|---|
+| Can a protected or ambiguous card trigger work? | [Recognition](recognition/report.md) | [Privacy](../../tests/privacy.py) |
+| Does the same post survive a route change or edit? | [Continuity](continuity/README.md) | [Seven views and reloads](../../tests/continuity.py) |
+| What if one supported layout never runs? | [Coverage](coverage/README.md) | [Release runner](../../tests/check_capture.py) |
+| Can a passing hover save a post? | [Hover](hover/report.md) | [Cancellation](../../tests/test_preview.py) |
+| What if Chrome reconnects after a write but before the receipt? | [Capture](capture/report.md) | [Worker outbox](../../tests/worker.cjs) |
+| Can a late reply replace a different post? | [Inspect](inspect/report.md) | [Panel and archive links](../../tests/podcast_panel.py) |
+| Do edits survive new machine output? | [Evidence](evidence/report.md) | [Archive](../../tests/test_store.py) |
+| What happens when Flint disconnects? | [Recovery](recovery/README.md) | [Launcher outages](../../tests/test_recovery.py) |
+| What happens when the disk fills up? | [Storage](storage/README.md) | [Interrupted writes](../../tests/test_recovery.py) |
+| Can a copied suggestion trigger unlimited retries? | [Proposal](proposal/README.md) | [Retry and deletion](../../tests/test_proposal.py) |
+| Can a late live result overwrite a reset demo? | [Trial](trial/report.md) | [Reset during a claim](../../tests/test_store.py) |
 
-Before a local release, use `python3 tests/check_capture.py` from the project root after [browser setup](../../VERIFICATION.md#repeat-the-checks). It requires cached uv dependencies, runs offline with isolated archives and exits on the first failure. To reproduce the formal checks, use [the toolchain below](#recheck) with `python3 docs/flows/check.py` followed by `python3 docs/flows/check_continuity_negative.py`. Run compilers sequentially.
-
-## December 28 trial recheck
-
-The seven previously retained models passed across 4,851 states. The new recognition model passed five promises over 672 additional states. The negative checks detected all seven injected snapshot errors. The test run used disposable copies. Their generated reports match the linked reports.
-
-The standard command now covers the [hover](hover/report.md) and [saved answer](saved/report.md) checks as well. The original Ask model deliberately violates three rules. Its failures must remain detectable. Retry, refresh and bounded are historical alternatives. The snapshot model covers an active investigation. The saved model separately covers explicit history, where the answer survives removal of a source with an unavailable citation.
-
-The hover model assumes the browser already identified a source. The [recognition model](recognition/README.md) checks the earlier step. Verify the step before that with [timeline tests](../../tests/timelines.py), [repost tests](../../tests/repost.py), [photo and scroll tests](../../tests/hover_scroll.py) and [privacy tests](../../tests/privacy.py). Use [recapture tests](../../tests/test_preview.py) for removal followed by a fresh intentional save. The hover model itself stops at deletion. Bookmark actions and some panel labels in historical diagrams predate the current UI.
+The [editorial TLA+ specification](editorial/Editorial.tla) checks how two versioned sources contribute to a question and how changes affect an edited outline. It assumes the relationship between the sources is known. See [the TLC command and limits](../../VERIFICATION.md#model-checks).
 
 ## Ask Flint snapshots
 
-**28 December 2026 · Current decision** · Each submission gets one snapshot and one 60-second deadline. There are no automatic restarts. [Walk through the current design](snapshot/mocks/index.html) · [Model](snapshot/snapshot.qnt) · [TLC report](snapshot/report.md) · [Full graph](snapshot/full.svg).
+An investigation freezes the scope, matching sources and versions when you press Proceed. It has one 60-second deadline. A new post cannot restart the investigation. A change of scope cancels it. Deleting a source invalidates work that depends on it. If you explicitly saved an answer earlier, the answer stays in history with a missing-source warning.
 
-**7** · Ask Flint uses the scope, matching sources and versions from when you press Proceed. Deleting a source invalidates affected work and unsaved answers. An explicitly saved answer keeps a missing-source warning. Changing scope cancels the investigation and requires a new submission.
+- [Current investigation](snapshot/mocks/index.html) · [Model](snapshot/snapshot.qnt) · [Report](snapshot/report.md) · [Graph](snapshot/full.svg) · [Implementation tests](../../tests/test_investigation.py) · [Deadline test](../../tests/deadline.cjs)
+- [Saved answers](saved/README.md) · [Report](saved/report.md) · [Dashboard tests](../../tests/dashboard.py)
 
-**9** · An investigation can never restart indefinitely. Within its overall time budget, the user receives an answer, a clearly identified partial answer, or an actionable explanation of why the investigation could not finish.
+The model uses two sources, two versions of one source, a later arrival, two scopes and four clock ticks. A bookmark represents mutable eligibility. Time must advance independently of generation. A sleeping browser can repaint only when resumed, and deletion notifications can take time to reach another tab.
 
-The X popover and archive remain live. New posts, recategorization, unbookmarking, and corrected extraction do not change the selected versions, coverage or clock of the current answer. Display the selection time. Revoke a deleted source even if the active answer is already visible. Keep separately saved history with an unavailable citation. Stop with an explanation and keep the draft. A new explicit submission reads the updated archive.
+### Why keep the old designs?
 
-## Results and acceptance tests
+The [original design](ask/report.md) fails three rules. It can cite a deleted source, read outside the selected scope or return an answer outside that scope. The [walkthrough](index.html) shows those failures and the alternatives we tried. The models for [manual retry](retry/report.md), [automatic refresh](refresh/report.md) and [bounded refresh](bounded/report.md) are historical comparisons. They use earlier UI labels. The original, manual retry and automatic refresh configurations each repeat the same rules so that each model can run independently. The bounded variant adds deadline checks.
 
-| # | Promise | Selected design | How to test |
-|---|---|---|---|
-| 1 | A successfully captured post is never silently lost or duplicated. | [Pass](capture/report.md) | Interrupt after SQLite commit but before the receipt, reopen Chrome and retry. Expect one source ID. Interrupt before commit and check the queue still holds the event. |
-| 2 | The popover always shows information for the correct post. | [Pass](inspect/report.md) | Inspect Theo then Nina. Release both replies in either order. The panel and archive link must still target Nina. |
-| 3 | Background processing never overrides your navigation. | [Pass](inspect/report.md) | Close the panel or follow its archive link while a request is pending. Deliver success and failure separately. Stay at the chosen destination. |
-| 4 | Your manual corrections always take precedence. | [Pass](evidence/report.md) | Edit the finding during extraction, expand the source and retry. Keep the edit and clear the superseded summary. |
-| 5 | Deleting a post removes its contribution to the archive. | [Pass in storage](evidence/report.md), [pass](snapshot/report.md) | Delete with a worker, capture replay and question pending. Check source, search, counts, derived records, answers and citations after all callbacks. |
-| 6 | Historical UI · Removing a bookmark preserves the original archived post. | [Pass](evidence/report.md) | Unbookmark and verify the source is retrievable in the full archive. Retention expiry is separate. |
-| 7 | Ask Flint uses the scope, matching sources and versions from when you press Proceed. Deleting a source invalidates affected work and unsaved answers. An explicitly saved answer keeps a missing-source warning. Changing scope cancels the investigation and requires a new submission. | [Pass](snapshot/report.md) | Remove a bookmark, edit a finding and add a post before the first read. Verify the old selection. Change scope and release an old reply. Only a new submission can read the new scope. |
-| 8 | Ask Flint accurately discloses how much evidence it examined. | [Pass](snapshot/report.md) | Stop after zero, one and two of two originals. Compare the count and partial flag to actual per-request read logs. Include zero matches. |
-| 9 | Bounded investigation and explicit outcome, as worded above. | [Pass](snapshot/report.md) | Hang every tool, correct at the last tick, change again, inject unrelated updates, then release obsolete replies. Verify elapsed time, coverage, scope and recovery. |
-
-## What changed in the counterexamples
-
-1. **Delete Maya after a read** · Discard the answer, including a late callback. This is still a failure in the [original design](ask/report.md).
-2. **Remove Maya’s bookmark after Proceed** · The previous scope check flagged this. Under the revised promise, her frozen original remains eligible even if unbookmarked before the first read. The next Bookmarked submission excludes it.
-3. **Narrow the scope before reading Leo** · Cancel the old investigation. No further original can be fetched on its behalf. Keep the question for review.
-4. **Tool failure then deletion** · The [first snapshot check](snapshot/initial/report.md) found that an empty stopped result retained a selected ID after deletion. The model now clears it even on that path. The runtime drops unsuccessful requests and releases their read transaction.
-
-The [historical walkthrough](index.html) shows the former live-membership rule. The [bounded retry design](bounded/report.md) is superseded. The historical models and three original failures remain regression fixtures.
+Even the first snapshot design retained a deleted ID after a tool failure. The [four-step trace](snapshot/initial/report.md) and [diagram](snapshot/initial/snapshot.svg) show how. The current model clears that ID. The runtime drops unsuccessful requests and releases their read transaction.
 
 ## Recheck
 
@@ -68,35 +46,11 @@ Use [Flow Promises](https://github.com/bkase/plugins/blob/6f35f6ae6b3581c499bdfc
 ```sh
 python3 docs/flows/check.py
 python3 docs/flows/check_proposal_negative.py
+python3 docs/flows/check_continuity_negative.py
+python3 docs/flows/check_negative.py
+python3 docs/flows/recognition/check_negative.py
 ```
 
-[check.py](check.py) invokes Flow Promises separately for all listed models, including recognition, hover and saved answers, in fresh output directories. It expects exactly the three known failing Ask rules, requires both candidates and the other models to pass and regenerates the reports and charts. Expected failures are preserved as regression fixtures. The model checks run locally without X, the personal archive or GPU. The only notation change needed was an ASCII ellipsis in the removal control for TLA+ parsing.
+[check.py](check.py) runs 17 Quint models. It requires the three specific failures in the original Ask model and a clean result for each other model. The remaining commands inject faults into disposable copies. Run them sequentially. The separate editorial TLA+ check uses [these instructions](../../VERIFICATION.md#model-checks).
 
-
-
-After the main run finishes, run `python3 docs/flows/check_negative.py` with the same environment. Run the compilers sequentially. Seven disposable regressions must fail. They substitute a newer version, remove a frozen bookmark, add a new arrival, restart on correction, reset time, retain a deleted post or ignore a scope change.
-
-Run `python3 docs/flows/recognition/check_negative.py` for ten recognition regressions, then `uv run tests/timeline_regressions.py` to replay the three Trending failures in temporary Chromium profiles.
-
-## Graph and limits
-
-| Model | States | Transitions | Artifacts |
-|---|---:|---:|---|
-| Proposal validation | 60 | 121 | [Report](proposal/report.md) · [Failure examples](proposal/counterexamples.txt) · [SVG](proposal/proposal.svg) |
-| Local storage | 220 | 687 | [Report](storage/report.md) · [States](storage/mocks/index.html) · [SVG](storage/storage.svg) |
-| Recognition | 672 | 12,780 | [Report](recognition/report.md) · [Screens](recognition/mocks/index.html) · [SVG](recognition/recognition.svg) |
-| Capture | 46 | 136 | [Report](capture/report.md) · [SVG](capture/capture.svg) · [Mermaid](capture/capture.mmd) |
-| Inspect | 136 | 784 | [Report](inspect/report.md) · [SVG](inspect/inspect.svg) · [Mermaid](inspect/inspect.mmd) |
-| Evidence | 454 | 2,812 | [Report](evidence/report.md) · [SVG](evidence/evidence.svg) · [Mermaid](evidence/evidence.mmd) |
-| Ask · original | 794 | 2,906 | [Report](ask/report.md) · [Failure paths](ask/ask.svg) · [Mermaid](ask/ask.mmd) · [Full graph](ask/full.svg) · [Full Mermaid](ask/full.mmd) |
-| A · [Retry](retry/retry.qnt) | 462 | 1,727 | [Report](retry/report.md) · [SVG](retry/retry.svg) · [Mermaid](retry/retry.mmd) |
-| B · [Refresh](refresh/refresh.qnt) | 456 | 1,704 | [Report](refresh/report.md) · [SVG](refresh/refresh.svg) · [Mermaid](refresh/refresh.mmd) |
-| **Historical B · [Bounded](bounded/bounded.qnt)** | 1,376 | 10,908 | [Report](bounded/report.md) · [SVG](bounded/full.svg) · [Mermaid](bounded/full.mmd) |
-| **Snapshot** | 3,672 | 27,660 | [Report](snapshot/report.md) · [SVG](snapshot/full.svg) · [Mermaid](snapshot/full.mmd) |
-| Live and replay isolation | 7 | 22 | [Report](trial/report.md) · [SVG](trial/trial.svg) · [Model](trial/trial.qnt) |
-
-The trial model checks mode honesty and reset while a reply is outstanding. It abstracts the database revision as current or obsolete for one reused ID, with one worker. A failed request can be retried explicitly. Replay cannot silently replace a failed live result. See [the standalone replay checks](../../tests/replay.py) for the current offline experience.
-
-The [render-only merge](merge.mjs) groups the full snapshot graph into eight labels and 36 arrows. Collection and Question combine differing scopes and source versions. Waiting splits before and after the first original. Answer splits by completeness. Stopped distinguishes deletion from other explanations. Steps with the same source and destination share an arrow, including self-loops. The original Ask graph uses ten labels, the historical bounded graph seven. No grouping affects verification.
-
-The model has two potential sources, two versions of Maya’s finding, a later arrival, two scopes and four clock ticks. A bookmark represents mutable eligibility. Time must advance independently of the model. The user may cancel or leave. TLC checks model behavior, not real-time scheduling, semantic correctness or distributed atomicity. A sleeping browser can repaint only when resumed. A deletion can briefly precede notification in another tab. The [implementation tests](../../tests/test_investigation.py), [native smoke test](../../tests/smoke.py) and [browser clock test](../../tests/deadline.cjs) cover these contracts separately. See [running the checks](../../README.md).
+Each Quint directory contains the state machine (`.qnt`), rules for TLC (`.cfg`), display labels (`view.mts`) and a report. The checker regenerates diagrams and reports in place. Use a disposable checkout to keep your working tree clean. The Mermaid source and SVG are two forms of the same chart. For large graphs, [merge.mjs](merge.mjs) groups transitions for display after verification. A diagram can show many fewer nodes than TLC explored.

@@ -6,11 +6,11 @@ Hover over a public post on X and **Flint 1.1** can turn a reported result into 
 
 I built this Chrome extension for [Superlinear](https://superlinear.fm/) to explore **continuous intelligence**. Can a local model do useful work while I’m still reading?
 
-[**Try the offline replay**](https://github.com/christinetyip/podcast-research-copilot/releases/download/v1.0.0/Podcast-Research-Copilot.html) · [Architecture](#architecture) · [Results and limitations](VERIFICATION.md) · [Install on macOS](docs/setup.md#try-the-synthetic-example-on-macos)
+[**Try the offline replay**](https://github.com/christinetyip/podcast-research-copilot/releases/download/v1.0.1/Podcast-Research-Copilot.html) · [Architecture](#architecture) · [Results and limitations](VERIFICATION.md) · [Install on macOS](docs/setup.md#try-the-synthetic-example-on-macos)
 
 ![A real hover over an inference benchmark opens an episode question. The recording brief suggests a comparison to run before recording, and the dashboard shows 225 analyzed posts.](docs/screenshots/hover.gif)
 
-*18 seconds. The hover runs at actual speed, followed by excerpts from saved views. The timing labels explain the gesture. [Download the MP4](https://github.com/christinetyip/podcast-research-copilot/releases/download/v1.0.0/Copilot.mp4).*
+*18 seconds. The hover runs at actual speed, followed by excerpts from saved views. The timing labels explain the gesture. [Download the MP4](https://github.com/christinetyip/podcast-research-copilot/releases/download/v1.0.1/Copilot.mp4).*
 
 ## What it does
 
@@ -81,7 +81,7 @@ The [replay builder](replay/), [experiments](evaluations/) and [tests](tests/) r
 
 ## Try it yourself
 
-1. **[Download the standalone HTML replay](https://github.com/christinetyip/podcast-research-copilot/releases/download/v1.0.0/Podcast-Research-Copilot.html)** and open it locally. No account, extension, GPU or installation required.
+1. **[Download the standalone HTML replay](https://github.com/christinetyip/podcast-research-copilot/releases/download/v1.0.1/Podcast-Research-Copilot.html)** and open it locally. No account, extension, GPU or installation required.
 2. Hover over the first post for **two seconds** or tap it. Choose **Open pitch**. Compare the corrected expired-card test with the original report in **Source notes**.
 3. Add the idea to **Next episode** and edit the question. Reload to start over.
 

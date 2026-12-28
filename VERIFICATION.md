@@ -30,7 +30,15 @@ python3 tests/check_capture.py
 
 The optional live trial requires the existing private launcher and an idle GPU. With the capture extension paused and the old runtime released, use `uv run tests/hover_live.py` with `FLINT_LAUNCHER` set. The test visits only intercepted synthetic documents. Run `python3 -B -m evaluations.compare` separately to compare the [bundled baseline](evaluations/baseline/inference.py). Do not start a second server alongside an existing launcher.
 
-The automated suite exercises 106 Python cases, worker message permissions, queues, stale responses, privacy boundaries, real Chromium hover/shortcut flows, embedded posts and reposts, timelines including Trending, route changes, scrolling, deadline expiry, tool selection and correction, pitch drilldown, source deletion, answer warnings, episode ordering and manual edits. Panel checks cover light and dark feeds at four viewport sizes. Dashboard checks include 390, 1024 and 1366 px, long titles, 200 simulated ideas, empty and disconnected states. The installed demo labels authored examples. The [standalone replay](docs/setup.md#no-installation) uses synthetic posts and recorded Flint analysis. The [short recording](docs/screenshots/hover.gif) shows the live product on a public post and cropped saved views.
+| Test | What to look for |
+|---|---|
+| [Worker](tests/worker.cjs) | Pending saves survive a reconnect. Only the inspected document can confirm a removal. |
+| [Panel](tests/podcast_panel.py) | A tool link opens matching posts. A pitch link opens the brief. The same test exercises four viewport sizes in [light](docs/screenshots/podcast-panel-light.png) and [dark](docs/screenshots/podcast-panel-dark.png) themes using synthetic examples. |
+| [Navigation](tests/continuity.py) | The same post appears on seven views. Refreshing after an extension update restores capture. |
+| [Privacy](tests/privacy.py) | Private routes and ambiguous cards stay out of the archive. This test enables automatic capture in a disposable profile to exercise the parser on every visible card. The settings screen enables intentional saves only. |
+| [Dashboard](tests/dashboard.py) | Edit the outline, remove a source and inspect the saved answer warning. Includes a 200-idea archive and widths down to 390 px. |
+
+The [standalone replay test](tests/replay.py) runs separately. [Build the HTML and test it offline](docs/setup.md#no-installation) with a mouse, keyboard and touch.
 
 ## Storage recovery · December 28
 
@@ -51,19 +59,7 @@ cd docs/flows/editorial
 java -cp "$TLA2TOOLS" tlc2.TLC -workers 2 -metadir "$(mktemp -d)" Editorial
 ```
 
-Eight retained Flow Promises models were rerun with Quint and TLC. Recognition reached 672 states, hover 466, saved answers 70, snapshot 3,672, recovery 46, layout coverage 257, navigation continuity 238 and capture 46. No violations were reported. With Java, Quint, the Flow Promises scripts and `TLA2TOOLS` configured, run from the project root.
-
-```sh
-out=$(mktemp -d)
-cp -R docs/flows "$out"
-cd "$out/flows"
-for s in recognition hover saved snapshot recovery coverage continuity capture
-do
-  "$SKILLS/flow-promises/scripts/check" "$s/$s.qnt" --view "$s/view.mts" --out "$out/new$s"
-done
-```
-
-See the [model index](docs/flows/README.md) for historical designs, expected failures and current checks.
+The [model index](docs/flows/README.md) pairs each behavior with a regression test. Follow the [recheck instructions](docs/flows/README.md#recheck) to run all 17 Quint models and the separate fault injections.
 
 ## Import safeguards
 
