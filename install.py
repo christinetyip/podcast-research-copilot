@@ -10,6 +10,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from copilot import llama_cpp
+
 ROOT = Path(__file__).resolve().parent
 HOST = "local.podcast.research"
 
@@ -60,14 +62,24 @@ def register(directory, profile):
         "export PODCAST_HOME=" + shlex.quote(str(profile)),
     ]
     launcher = os.environ.get("FLINT_LAUNCHER")
+    config = {}
+    if launcher == "llama.cpp":
+        try:
+            config.update(llama_cpp.settings())
+        except ValueError as error:
+            raise SystemExit(str(error)) from None
+    elif launcher and not (Path(launcher).is_absolute() and Path(launcher).is_file()):
+        raise SystemExit(
+            "Set FLINT_LAUNCHER to llama.cpp or an absolute launcher file path."
+        )
     if launcher:
-        if not Path(launcher).is_absolute() or not Path(launcher).is_file():
-            raise SystemExit(
-                "FLINT_LAUNCHER must point to an existing absolute file path."
-            )
-        lines.append("export FLINT_LAUNCHER=" + shlex.quote(launcher))
-    else:
-        lines.append("unset FLINT_LAUNCHER")
+        config["FLINT_LAUNCHER"] = launcher
+    for name in ("FLINT_LAUNCHER", llama_cpp.PORT, llama_cpp.KEY_FILE):
+        lines.append(
+            f"export {name}={shlex.quote(config[name])}"
+            if name in config
+            else f"unset {name}"
+        )
     lines.append("exec " + shlex.join(command(offline=True)) + ' "$@"')
     wrapper.write_text("\n".join(lines) + "\n")
     wrapper.chmod(0o700)

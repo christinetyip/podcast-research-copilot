@@ -594,7 +594,7 @@ function ask(pitch) {
   modal(
     'Ask Flint',
     `<p class="muted">Experimental · ${demo ? 'Synthetic archive' : 'Local archive'} · Up to 60 seconds</p>
-    ${demo && data.mode !== 'live' ? '<p class="notice">Replay shows matching originals only. Live Flint is off.</p>' : !canLive() ? '<p class="notice">No launcher configured. You can still search the archive.</p>' : !data.enabled ? '<p class="notice">Enable inference in Privacy & capture to ask Flint. Archive search works independently.</p>' : ''}
+    ${demo && data.mode !== 'live' ? '<p class="notice">Replay shows matching originals only. Live Flint is off.</p>' : !canLive() ? '<p class="notice">No Flint server configured. You can still search the archive.</p>' : !data.enabled ? '<p class="notice">Enable inference in Privacy & capture to ask Flint. Archive search works independently.</p>' : ''}
     <label class="field">Scope<select name="scope">${Object.keys(current).length ? '<option value="here">' + e(scopeName(current)) + '</option>' : ''}<option value="all">Entire retained archive</option></select></label>
     <label class="field">Question<textarea name="question" required placeholder="What did people actually test? What remains uncertain?"></textarea></label>
     <p class="muted">Uses sources as they are when you press Ask Flint. Deleted sources and private notes are excluded.</p>
@@ -855,7 +855,7 @@ function ideas() {
   if (!data.total && !demo && !replay)
     return (
       heading +
-      `<section class="lead welcome"><div><div class="overline"><strong>Podcast Research Copilot</strong></div><h2>Turn everyday browsing into podcast research.</h2><p class="addition">Hover over an X post for 1.5 seconds to save it. Flint looks for a question worth asking Brandon, then connects new reports to your existing ideas.</p><div class="actions">${button('settings', data.active ? 'Privacy & capture' : 'Set up capture', '', 'ask')}<a class="secondary" href="feed.html">Try the offline demo →</a></div></div><aside><div class="rubric">Your first save</div><p>Hover or press <kbd>⌥ X</kbd>. Move away to cancel.</p><p>Saved posts stay on your Mac. Live analysis uses your configured desktop.</p></aside></section>`
+      `<section class="lead welcome"><div><div class="overline"><strong>Podcast Research Copilot</strong></div><h2>Turn everyday browsing into podcast research.</h2><p class="addition">Hover over an X post for 1.5 seconds to save it. Flint looks for a question worth asking Brandon, then connects new reports to your existing ideas.</p><div class="actions">${button('settings', data.active ? 'Privacy & capture' : 'Set up capture', '', 'ask')}<a class="secondary" href="feed.html">Try the offline demo →</a></div></div><aside><div class="rubric">Your first save</div><p>Hover or press <kbd>⌥ X</kbd>. Move away to cancel.</p><p>Saved posts stay on your Mac. Live analysis uses your configured Flint server.</p></aside></section>`
     );
   const nothing = view.lane
     ? empty('No ' + view.lane + ' ideas yet', 'Show all ideas or save more posts.') +
@@ -1078,8 +1078,8 @@ function settings() {
     `<p>Save public X posts on this Mac with a 1.5-second hover or Option + X. Move away, scroll or press Escape to cancel. A completed save keeps the visible text, author, timestamps and a local profile picture until removed. Photos never go to Flint.</p>
     ${check('active', 'Enable intentional capture', data.active)}
     <p class="muted">Use one capture extension at a time. Pause the old archive before enabling this one. Protected posts and unsupported layouts are skipped. Pause around sensitive material.</p>
-    ${canLive() || data.enabled ? check('enabled', 'Analyze with Flint 1.1', data.enabled) : '<p>Set up the private launcher to use Flint. You can still search original text.</p>'}
-    <p class="muted">After 300 ms of hovering, text may go to your private desktop if Flint is warm and idle. Unfinished hovers leave no saved record. Flint can stay loaded for one idle hour. Ask Flint sends your question and relevant evidence. Private notes stay here.</p>
+    ${canLive() || data.enabled ? check('enabled', 'Analyze with Flint 1.1', data.enabled) : '<p>Configure llama.cpp or a custom launcher to use Flint. You can still search original text.</p>'}
+    <p class="muted">After 300 ms of hovering, text may go to your configured server if Flint is warm and idle. Unfinished hovers leave no saved record. Copilot releases its session after one idle hour. A server you start keeps running until you stop it. Ask Flint sends your question and relevant evidence. Private notes stay here.</p>
     <p class="muted">Pending saves may finish after a pause. Saved answers may contain details from deleted sources. Remove these answers separately.</p>
     ${submitButton('Save settings')}`,
     async (f) => {
@@ -1194,7 +1194,7 @@ function chromeForArchive() {
     demo && data.mode !== 'live'
       ? 'Offline demo · No live inference'
       : data.enabled
-        ? 'Flint 1.1 · Private desktop'
+        ? 'Flint 1.1 · Analysis on'
         : 'Analysis off';
   $('#status').textContent = [
     engine,

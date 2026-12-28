@@ -1,6 +1,6 @@
 # Run Podcast Research Copilot
 
-[Back to the project](../README.md) · [Download the standalone replay](https://github.com/christinetyip/podcast-research-copilot/releases/download/v1.0.1/Podcast-Research-Copilot.html)
+[Back to the project](../README.md) · [Download the standalone replay](https://github.com/christinetyip/podcast-research-copilot/releases/download/v1.1.0/Podcast-Research-Copilot.html)
 
 ## No installation
 
@@ -27,19 +27,70 @@ Use Chrome, Python 3.11 or newer and uv. The first setup needs internet access t
 4. Hover for two seconds over the browser performance claim. Moving away, scrolling or pressing Escape cancels the countdown. Option + X opens the panel immediately. Open its pitch and compare the reported baselines. Add the idea to **Next episode** and edit your opener.
 5. Use **Dashboard** to return to Episode ideas. **Demo feed** takes you back to browsing.
 
-## Live inference on a private desktop
+## Live inference with llama.cpp
 
-The public checkout does not include a launcher or model weights. A stock llama.cpp endpoint alone will not enable inference. To use an existing compatible launcher, set its absolute path **at registration time**.
+You can try a real Flint request before installing the extension. The [adapter](../copilot/llama_cpp.py) uses the Python 3.11+ standard library. You supply [llama-server](https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md) and compatible Flint 1.1 weights. Run the server on the same machine or on a machine you control.
+
+### Start the server
+
+I tested [Flint 1.1 NVFP4](https://huggingface.co/ggml-org/Flint-v1.1-GGUF/blob/1b02bc87634fcb7d93250afdd9f4303f7aa118c8/Flint-v1.1-NVFP4.gguf) with llama.cpp build b13171 on an RTX 4090, with Chrome and the bridge on macOS. The weights alone are about 21.1 GiB. Allow additional memory for context and runtime buffers.
+
+If you already have a compatible server running, skip to the check below. Otherwise, in a terminal on the inference machine, adjust the model path and run the following command. This example uses a single slot and a reasoning budget of zero.
+
+```sh
+llama-server -m /absolute/path/to/Flint-v1.1-NVFP4.gguf \
+  --alias flint --host 127.0.0.1 --port 8080 \
+  -np 1 -c 16384 --jinja --reasoning-budget 0 --no-webui
+```
+
+Keep the server on loopback. On a shared machine, add `--api-key-file /absolute/path/to/key` with a single private key and restrict file access to your user. For a separate GPU machine, open a private tunnel from the client, for example `ssh -N -L 127.0.0.1:8080:127.0.0.1:8080 user@gpu-host`. Keep that terminal open.
+
+### Check one synthetic post
+
+From the repository root on the client, in a second terminal, set the optional variables only if needed. The key file must contain the same single API key as the server. Keep it outside the checkout.
+
+```sh
+# export FLINT_LLAMA_PORT=8080
+# export FLINT_LLAMA_KEY_FILE=/absolute/path/to/key
+export FLINT_LAUNCHER=llama.cpp
+python3 -m copilot.llama_cpp
+```
+
+Look for a validated decision and, when Flint proposes one, a question. The check runs [a synthetic payment example](../evaluations/hover-inputs.json) through the [editorial extractor](../copilot/editorial.py) without reading personal posts or writing an archive.
+
+- **Cannot connect** — Check that the server has finished loading and that the local port or tunnel is correct. The client connects only to `127.0.0.1`.
+- **HTTP 401 or 403** — Check the key file on both machines. The bridge stores the path, never the key.
+- **Unexpected alias** — Check that `/v1/models` lists `flint`. The client checks this before each completion. An alias cannot confirm which weights the operator loaded.
+- **Invalid or incomplete result** — Check the chat template, context size and reasoning settings. The server must support schema-constrained JSON on `/v1/chat/completions`.
+
+### Connect Chrome on macOS
+
+Use the same terminal with the exported variables. With [the browser test dependencies](../VERIFICATION.md#repeat-the-checks) installed, you can first run `uv run tests/hover_live.py` against synthetic pages in a temporary profile. Leave personal analysis off during this trial.
+
+To register the live configuration for the current macOS user, run the command below. It updates the Chrome bridge, including any previous registration for this app.
+
+```sh
+FLINT_LAUNCHER=llama.cpp python3 install.py
+```
+
+[Load the extension](#try-the-synthetic-example-on-macos) or reload it if already installed. Register again after changing the local port or key path. Copilot releases an idle session after one hour. You control when to shut down the server and tunnel.
+
+To return to offline use, turn off analysis in **Privacy & capture**, run `unset FLINT_LAUNCHER FLINT_LLAMA_PORT FLINT_LLAMA_KEY_FILE`, run `python3 install.py` again and reload the extension. Text and metadata search remain available. Semantic search additionally requires the local artifacts and checksums in [encoder.py](../copilot/encoder.py).
+
+<details>
+<summary>Alternative for an existing custom Python launcher</summary>
 
 ```sh
 FLINT_LAUNCHER=/absolute/path/to/launcher.py python3 install.py
 ```
 
-Only point this at trusted Python code. The bridge imports the file. [inference.py](../copilot/inference.py) expects a module with a `SERVER` command string and a `session()` context manager that yields a client. Its `complete(messages, temperature=..., max_tokens=..., response_format=...)` method must support schema-constrained JSON and return the JSON text under `choices[0].message.content`. Check the effective reasoning settings in your runtime. The adapter replaces a specific 1,024-token budget string with zero. It cannot enforce that configuration for an arbitrary launcher.
+Only point this at trusted Python code. The bridge imports the file. [inference.py](../copilot/inference.py) expects a module with a `SERVER` command string and a `session()` context manager that yields a client. Its `complete(messages, temperature=..., max_tokens=..., response_format=...)` method must support schema-constrained JSON and return the JSON text under `choices[0].message.content`. Check the effective reasoning settings in your runtime. The custom launcher path replaces a specific 1,024-token budget string with zero. It cannot enforce that configuration for an arbitrary launcher.
 
-The tested setup used Flint 1.1 NVFP4 with llama.cpp on a private RTX 4090 desktop. The Mac runs Chrome, the bridge and SQLite. A portable adapter for a user-configured llama.cpp server is a next step. Without the launcher, use the demo and text or metadata search. Semantic search additionally requires the local artifacts and checksums in [encoder.py](../copilot/encoder.py).
+</details>
 
-Pause the old extension first. Only one capture extension and one private launcher should be active. Enable intentional capture and analysis under **Privacy & capture**. Refresh any X tabs that predate the install.
+## Use your own posts
+
+Pause any older capture extension first. Enable intentional capture and analysis under **Privacy & capture**. Refresh any X tabs that predate the install.
 
 - Hold the pointer over verified public post text for 1.5 seconds or press Option + X. Move away, scroll or press Escape to cancel before the ring completes. Hovering a verified embedded post targets its author.
 - **Open pitch** shows the evolving question and its evidence. Change a tool chip to see who else mentioned it in your saved posts over 48 hours. Use **+** for a missed name. Tool selection never changes the pitch.
@@ -48,7 +99,7 @@ Pause the old extension first. Only one capture extension and one private launch
 
 ## What stays private
 
-Visible post text may reach the configured private desktop after 300 ms of stable hover when analysis is enabled and Flint is warm and idle. Provisional work remains in memory. An unfinished hover leaves no entry, although generation may consume GPU time. A deliberate save persists locally even when inference is unavailable. The extension requests a small author photo from X’s image service only after persistence. Images and private notes stay out of inference. The model may stay loaded for one idle hour.
+Visible post text may reach the configured Flint server after 300 ms of stable hover when analysis is enabled and Flint is warm and idle. Provisional work remains in memory. An unfinished hover leaves no entry, although generation may consume GPU time. A deliberate save persists locally even when inference is unavailable. The extension requests a small author photo from X’s image service only after persistence. Images and private notes stay out of inference. Check your server’s logging settings before enabling personal analysis.
 
 The native host keeps the personal archive under `~/Library/Application Support/Podcast Research Copilot`. Treat that directory and its backups as private. Local removal leaves X untouched. Historical answers that you chose to save can contain old details and show missing-source warnings. Remove those answers separately. The importer is a one-time operator tool. It never runs during installation or startup.
 

@@ -77,7 +77,7 @@ class Archive:
             raise Stopped("Choose a demo replay mode.")
         if mode == "live" and not os.environ.get("FLINT_LAUNCHER"):
             raise Stopped(
-                "No live launcher configured. Keep replay mode or register the private launcher."
+                "Configure llama.cpp or a custom launcher to enable live analysis."
             )
         for token in list(self.ask.jobs):
             self.ask.cancel(token)
@@ -184,7 +184,7 @@ class Archive:
                 and not os.environ.get("FLINT_LAUNCHER")
             ):
                 raise Stopped(
-                    "Register the private launcher first. You can still use local search."
+                    "Configure llama.cpp or a custom launcher first. You can still use local search."
                 )
             if action == "retry":
                 return self.store.retry()

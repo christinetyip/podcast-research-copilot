@@ -28,10 +28,13 @@ python3 -c 'import install; install.prepare()'
 python3 tests/check_capture.py
 ```
 
-The optional live trial requires the existing private launcher and an idle GPU. With the capture extension paused and the old runtime released, use `uv run tests/hover_live.py` with `FLINT_LAUNCHER` set. The test visits only intercepted synthetic documents. Run `python3 -B -m evaluations.compare` separately to compare the [bundled baseline](evaluations/baseline/inference.py). Do not start a second server alongside an existing launcher.
+For a live trial, follow [the llama.cpp setup](docs/setup.md#live-inference-with-llamacpp) and run `uv run tests/hover_live.py` in the same terminal with `FLINT_LAUNCHER` exported. Pause personal analysis first. The test visits only intercepted synthetic documents. I tested the adapter from macOS over a private tunnel to Flint 1.1 NVFP4 on an RTX 4090. The correction linked back to the original pitch, and repeating the original hover reused the saved result.
+
+Run `python3 -B -m evaluations.compare` separately to compare the [bundled baseline](evaluations/baseline/inference.py). Use one server at a time.
 
 | Test | What to look for |
 |---|---|
+| [llama.cpp adapter](tests/test_llama_cpp.py) | A local test server exercises model selection, credentials, redirects, incomplete answers and recovery after an outage. These tests run without weights. |
 | [Worker](tests/worker.cjs) | Pending saves survive a reconnect. Only the inspected document can confirm a removal. |
 | [Panel](tests/podcast_panel.py) | A tool link opens matching posts. A pitch link opens the brief. The same test exercises four viewport sizes in [light](docs/screenshots/podcast-panel-light.png) and [dark](docs/screenshots/podcast-panel-dark.png) themes using synthetic examples. |
 | [Navigation](tests/continuity.py) | The same post appears on seven views. Refreshing after an extension update restores capture. |

@@ -1,4 +1,4 @@
-"""Private launcher adapter. No fallback to a remote service."""
+"""Live inference through llama.cpp or an explicit private launcher."""
 
 import contextlib
 import importlib.util
@@ -14,7 +14,13 @@ from urllib.error import HTTPError
 
 @contextlib.contextmanager
 def session():
-    path = Path(os.environ["FLINT_LAUNCHER"])
+    target = os.environ["FLINT_LAUNCHER"]
+    if target == "llama.cpp":
+        from copilot.llama_cpp import Client
+
+        yield Client()
+        return
+    path = Path(target)
     if not path.is_absolute():
         raise ValueError("An absolute launcher path is required")
     spec = importlib.util.spec_from_file_location("private_flint", path)

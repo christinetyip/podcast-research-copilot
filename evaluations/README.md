@@ -2,14 +2,14 @@
 
 ## Reproduce the comparison
 
-Use an idle machine with a configured private launcher. Keep the extension's live analysis off while running this standalone comparison. The [comparison script](compare.py) starts one session, uses only synthetic inputs and loads the [reference extractor](baseline/inference.py) bundled with this checkout. Run from the repository root.
+Use an idle machine with [Flint configured](../docs/setup.md#live-inference-with-llamacpp). Keep the extension's live analysis off while running this standalone comparison. The [comparison script](compare.py) starts one session, uses only synthetic inputs and loads the [reference extractor](baseline/inference.py) bundled with this checkout. Run from the repository root.
 
 ```sh
 python3 -m unittest tests.test_editorial
 python3 -B -m evaluations.compare
 ```
 
-The second command requires an absolute `FLINT_LAUNCHER` in the environment. It will write a local rerun alongside the frozen results. [heldout.json](heldout.json) contains the answer key in the order decision, target pitch, episode reference, source text. Blank means no match expected. [candidates.json](candidates.json) contains two neighboring review questions and one recovery question. Their IDs identify questions in this test only. Cases 2–4, 7–9 and 11 receive that shortlist. All others start without ideas. Legacy extraction receives an empty taxonomy shortlist. Each post runs through both extractors in alternating order. No separate contextual follow-up or brief generation is timed.
+For the second command, export `FLINT_LAUNCHER=llama.cpp` or set it to the absolute path of a compatible launcher. The comparison also needs the server’s `usage` and `timings` fields. It will write a local rerun alongside the frozen results. [heldout.json](heldout.json) contains the answer key in the order decision, target pitch, episode reference, source text. Blank means no match expected. [candidates.json](candidates.json) contains two neighboring review questions and one recovery question. Their IDs identify questions in this test only. Cases 2–4, 7–9 and 11 receive that shortlist. All others start without ideas. Legacy extraction receives an empty taxonomy shortlist. Each post runs through both extractors in alternating order. No separate contextual follow-up or brief generation is timed.
 
 ## What happened on the RTX 4090
 
@@ -28,7 +28,7 @@ The final run represented all five decisions. It linked both positive episode ca
 
 ## Matched timing and scope
 
-Flint 1.1 NVFP4 on the same warm 4090, one server slot, reasoning budget zero, temperature zero. The first run used a separate transport per request to the existing private runtime. Its wall times are unsuitable for application comparisons. The final run reused the existing tunnel and included a deliberate 100 ms delay per generation plus an idle check. The runtime stayed loaded. No cold-start measurement was taken here. The standalone script uses the launcher's ordinary session, so wall timing overhead will differ. Repeated prompt prefixes may be cached. All attempts including failures are counted. The model may produce different results across repetitions.
+Flint 1.1 NVFP4 on the same warm 4090, one server slot, reasoning budget zero, temperature zero. The first run used a separate transport per request to the existing private runtime. Its wall times are unsuitable for application comparisons. The final run reused the existing tunnel and included a deliberate 100 ms delay per generation plus an idle check. The runtime stayed loaded. No cold-start measurement was taken here. The standalone script uses the configured inference session, so wall timing overhead will differ. Repeated prompt prefixes may be cached. All attempts including failures are counted. The model may produce different results across repetitions.
 
 | Final run, 12 posts per extractor | X archive | Podcast |
 |---|---:|---:|
@@ -78,6 +78,6 @@ Each configuration used a warm RTX 4090, llama.cpp, one warm-up, two prompts and
 
 ## Testing the interaction
 
-The [browser harness](../tests/hover_live.py) reads [synthetic post texts](hover-inputs.json). Its simulated mode exercises the save and cancellation paths without a model. The live mode requires a compatible launcher. See [verification](../VERIFICATION.md#checking-the-interaction) for the measurement boundaries.
+The [browser harness](../tests/hover_live.py) reads [synthetic post texts](hover-inputs.json). Its simulated mode exercises the save and cancellation paths without a model. The live mode uses the configured Flint server. See [verification](../VERIFICATION.md#checking-the-interaction) for the measurement boundaries.
 
 The [offline replay](../docs/setup.md#no-installation) pairs selected synthetic inputs with [recorded Flint proposals](../replay/proposals.json). The examples illustrate how a question evolves as evidence arrives. Use the matched experiment above for evaluation.

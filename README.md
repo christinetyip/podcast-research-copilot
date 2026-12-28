@@ -6,11 +6,11 @@ Hover over a public post on X and **Flint 1.1** can turn a reported result into 
 
 I built this Chrome extension for [Superlinear](https://superlinear.fm/) to explore **continuous intelligence**. Can a local model do useful work while I’m still reading?
 
-[**Try the offline replay**](https://github.com/christinetyip/podcast-research-copilot/releases/download/v1.0.1/Podcast-Research-Copilot.html) · [Architecture](#architecture) · [Results and limitations](VERIFICATION.md) · [Install on macOS](docs/setup.md#try-the-synthetic-example-on-macos)
+[**Try the offline replay**](https://github.com/christinetyip/podcast-research-copilot/releases/download/v1.1.0/Podcast-Research-Copilot.html) · [Architecture](#architecture) · [Results and limitations](VERIFICATION.md) · [Run Flint with llama.cpp](docs/setup.md#live-inference-with-llamacpp)
 
 ![A real hover over an inference benchmark opens an episode question. The recording brief suggests a comparison to run before recording, and the dashboard shows 225 analyzed posts.](docs/screenshots/hover.gif)
 
-*18 seconds. The hover runs at actual speed, followed by excerpts from saved views. The timing labels explain the gesture. [Download the MP4](https://github.com/christinetyip/podcast-research-copilot/releases/download/v1.0.1/Copilot.mp4).*
+*18 seconds. The hover runs at actual speed, followed by excerpts from saved views. The timing labels explain the gesture. [Download the MP4](https://github.com/christinetyip/podcast-research-copilot/releases/download/v1.1.0/Copilot.mp4).*
 
 ## What it does
 
@@ -51,7 +51,7 @@ A deliberate hover takes **1.5 seconds**. After **300 ms** over the same eligibl
 - **Complete the hover or press Option + X** and the original is saved locally, even if the model is offline. Only a matching source version can use the preview.
 - **If Flint is cold or busy**, the save takes priority. A passing hover never starts a cold model.
 
-With analysis enabled, visible text can reach the configured private desktop before the save. The preview stays out of persistent storage. [Privacy and storage](docs/setup.md#what-stays-private) · [Hover model and cancellation tests](docs/flows/hover/README.md)
+With analysis enabled, visible text can reach the configured Flint server before the save. The preview stays out of persistent storage. [Privacy and storage](docs/setup.md#what-stays-private) · [Hover model and cancellation tests](docs/flows/hover/README.md)
 
 ## Architecture
 
@@ -81,16 +81,26 @@ The [replay builder](replay/), [experiments](evaluations/) and [tests](tests/) r
 
 ## Try it yourself
 
-1. **[Download the standalone HTML replay](https://github.com/christinetyip/podcast-research-copilot/releases/download/v1.0.1/Podcast-Research-Copilot.html)** and open it locally. No account, extension, GPU or installation required.
+1. **[Download the standalone HTML replay](https://github.com/christinetyip/podcast-research-copilot/releases/download/v1.1.0/Podcast-Research-Copilot.html)** and open it locally. No account, extension, GPU or installation required.
 2. Hover over the first post for **two seconds** or tap it. Choose **Open pitch**. Compare the corrected expired-card test with the original report in **Source notes**.
 3. Add the idea to **Next episode** and edit the question. Reload to start over.
 
-The replay uses synthetic posts and recorded Flint results. The [macOS extension demo](docs/setup.md) uses authored examples. **Live inference requires a compatible private launcher and weights**, which are excluded from this repository. [Runtime contract and setup](docs/setup.md#live-inference-on-a-private-desktop).
+The replay uses synthetic posts and recorded Flint results. The [macOS extension demo](docs/setup.md) uses authored examples.
+
+### Run a live example with llama.cpp
+
+The [included adapter](copilot/llama_cpp.py) connects to a running `llama-server`. You supply the Flint 1.1 weights and server. [Start the server](docs/setup.md#live-inference-with-llamacpp) with the alias `flint` on `127.0.0.1:8080`, then run this from the repository root with Python 3.11+.
+
+```sh
+python3 -m copilot.llama_cpp
+```
+
+This sends one synthetic post through the same editorial prompt and validation code as the extension. It prints Flint’s decision and any proposed question without opening Chrome or your archive. [Connect the macOS extension](docs/setup.md#connect-chrome-on-macos) once the check passes.
 
 <details>
 <summary><strong>Run Flint on your own hardware</strong> · Prompt for your coding agent</summary>
 
-I ran Flint 1.1 on a private RTX 4090 desktop using llama.cpp, with Chrome and the native host on macOS. Your setup may need a different launcher or changes to the installer.
+I tested this with Chrome and the native host on macOS, connected through a private tunnel to Flint 1.1 NVFP4 on an RTX 4090.
 
 Open the repository in your coding agent and paste this prompt.
 
@@ -98,8 +108,8 @@ Open the repository in your coding agent and paste this prompt.
 Help me run Podcast Research Copilot with Flint 1.1
 on my own hardware.
 
-Read README.md, docs/setup.md, copilot/inference.py
-and install.py before making changes.
+Read README.md, docs/setup.md, copilot/llama_cpp.py,
+copilot/inference.py and install.py first.
 
 1. Inspect my operating system, GPU, available memory
    and existing inference runtimes.
@@ -107,16 +117,17 @@ and install.py before making changes.
 2. Recommend a compatible Flint 1.1 configuration.
    Explain any hardware or platform limitations.
 
-3. Implement a local launcher that satisfies the
-   existing inference interface, including structured
-   JSON generation and session management.
+3. Use the included llama.cpp adapter. Start or connect
+   to a trusted llama-server with the alias flint.
+   Keep the server on loopback. Use a private tunnel
+   if the GPU is on another machine.
 
 4. Keep machine-specific configuration outside Git.
    Preserve local processing and privacy guarantees.
 
-5. Test live inference using the synthetic examples
-   in evaluations/hover-inputs.json before enabling
-   personal capture.
+5. Run python3 -m copilot.llama_cpp with the synthetic
+   post. Leave personal capture off. Ask me before
+   replacing any existing Chrome bridge registration.
 
 6. Run the existing automated tests and explain
    how to launch the extension.
@@ -130,7 +141,7 @@ Clearly distinguish simulated results from live inference.
 
 ## Verification and limitations
 
-**106 Python tests** run alongside worker and Chromium checks. TLC explored **3,418 distinct states** in the editorial TLA+ model. The Quint models separately check behaviors such as cancellation, deletion during inference and recovery after storage failure.
+**113 Python tests** run alongside worker and Chromium checks. TLC explored **3,418 distinct states** in the editorial TLA+ model. The Quint models separately check behaviors such as cancellation, deletion during inference and recovery after storage failure.
 
 These checks cover modeled behavior under explicit assumptions. They cannot establish that two sources belong together or that a model’s interpretation is true. Read the original before using a claim on air.
 
