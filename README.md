@@ -87,6 +87,47 @@ The [replay builder](replay/), [experiments](evaluations/) and [tests](tests/) r
 
 The replay uses synthetic posts and recorded Flint results. The [macOS extension demo](docs/setup.md) uses authored examples. **Live inference requires a compatible private launcher and weights**, which are excluded from this repository. [Runtime contract and setup](docs/setup.md#live-inference-on-a-private-desktop).
 
+<details>
+<summary><strong>Run Flint on your own hardware</strong> · Prompt for your coding agent</summary>
+
+I ran Flint 1.1 on a private RTX 4090 desktop using llama.cpp, with Chrome and the native host on macOS. Your setup may need a different launcher or changes to the installer.
+
+Open the repository in your coding agent and paste this prompt.
+
+```text
+Help me run Podcast Research Copilot with Flint 1.1
+on my own hardware.
+
+Read README.md, docs/setup.md, copilot/inference.py
+and install.py before making changes.
+
+1. Inspect my operating system, GPU, available memory
+   and existing inference runtimes.
+
+2. Recommend a compatible Flint 1.1 configuration.
+   Explain any hardware or platform limitations.
+
+3. Implement a local launcher that satisfies the
+   existing inference interface, including structured
+   JSON generation and session management.
+
+4. Keep machine-specific configuration outside Git.
+   Preserve local processing and privacy guarantees.
+
+5. Test live inference using the synthetic examples
+   in evaluations/hover-inputs.json before enabling
+   personal capture.
+
+6. Run the existing automated tests and explain
+   how to launch the extension.
+
+Preserve the existing application behavior.
+Do not substitute another model without asking me.
+Clearly distinguish simulated results from live inference.
+```
+
+</details>
+
 ## Verification and limitations
 
 **106 Python tests** run alongside worker and Chromium checks. TLC explored **3,418 distinct states** in the editorial TLA+ model. The Quint models separately check behaviors such as cancellation, deletion during inference and recovery after storage failure.
