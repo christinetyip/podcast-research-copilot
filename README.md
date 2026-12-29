@@ -28,9 +28,15 @@ The same pattern could help a developer tool connect a new bug report to a worka
 
 ## Why Flint 1.1?
 
+### Open-ended extraction
+
 I can write a rule to count mentions of a tool I already know. I wanted the extension to pick up a tool I’d never heard of and suggest a question specific to the claim. In the demo, Flint picks out three inference engines, the hardware they ran on and the performance difference the author reported. That gives us a comparison we can try to reproduce on the show.
 
+### Privacy
+
 The other constraint is where inference runs. A hover is tentative. I’m comfortable letting a model on my own desktop start reading a public post before I save it. I wouldn’t send every tentative hover to a hosted model provider.
+
+### Speed
 
 Could a local model finish a useful first pass during a hover? I started with a smaller task on one RTX 4090. Each model generated a short information panel for the same ten synthetic posts, three times each.
 
