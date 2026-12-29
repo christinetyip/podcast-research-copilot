@@ -87,6 +87,18 @@ The [replay builder](replay/), [experiments](evaluations/) and [tests](tests/) r
 
 ## Try it yourself
 
+### Install the Chrome extension on macOS
+
+I ran Chrome on my Mac and Flint 1.1 NVFP4 on a desktop RTX 4090 with **24 GB of GPU memory**. The two machines connected over a private tunnel.
+
+If you have access to a compatible GPU, give your coding agent [this repository link](https://github.com/christinetyip/podcast-research-copilot). Ask it to follow the [setup guide](docs/setup.md#live-inference-with-llamacpp), check your hardware, test Flint with a synthetic post and install the extension. Leave personal capture off until you’re ready to save posts.
+
+Prefer to [set it up manually](#run-a-live-example-with-llamacpp)? Start with the llama.cpp example below.
+
+### Try the offline demo
+
+If you don’t have compatible hardware or can’t install an extension, you can still explore the full recording brief in your browser.
+
 1. **[Download the standalone HTML replay](https://github.com/christinetyip/podcast-research-copilot/releases/download/v1.1.1/Podcast-Research-Copilot.html)** and open it locally. No account, extension, GPU or installation required.
 2. Hover over the first post for **1.5 seconds** or tap it. Choose **Open pitch**. Compare the corrected expired-card test with the original report in **Source notes**.
 3. Check off a task under **Before recording**. Add the idea to **Next episode** and edit the question. Your checklist follows the idea. Reload to start over.
@@ -95,7 +107,7 @@ The replay pairs synthetic posts and [recorded Flint proposals](replay/proposals
 
 ### Run a live example with llama.cpp
 
-The [included adapter](copilot/llama_cpp.py) needs Python 3.11+ and a running `llama-server` with Flint 1.1 weights. I tested it with Chrome on macOS and Flint 1.1 NVFP4 on an RTX 4090 over a private tunnel.
+The [included adapter](copilot/llama_cpp.py) needs Python 3.11+ and a running `llama-server` with Flint 1.1 weights.
 
 [Start the server](docs/setup.md#start-the-server) with the alias `flint` on `127.0.0.1:8080`. Then run this in a second terminal.
 
