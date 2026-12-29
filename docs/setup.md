@@ -1,12 +1,14 @@
 # Run Podcast Research Copilot
 
-[Back to the project](../README.md) · [Download the standalone replay](https://github.com/christinetyip/podcast-research-copilot/releases/download/v1.1.0/Podcast-Research-Copilot.html)
+[Back to the project](../README.md) · [Download the standalone replay](https://github.com/christinetyip/podcast-research-copilot/releases/download/v1.1.1/Podcast-Research-Copilot.html)
 
 ## No installation
 
-Open the downloaded HTML file locally, then hover over the first post for two seconds, press Option + X or tap it. Choose **Open pitch**. Compare the correction with the opening report in **Source notes**. Add the question to **Next episode** and edit it. Reload to reset the demo.
+Open the downloaded HTML file locally, then hover over the first post for 1.5 seconds, press Option + X or tap it. Choose **Open pitch**. Compare the correction with the opening report in **Source notes**. Check off a task under **Before recording**, add the question to **Next episode** and edit it. Reload to reset the demo.
 
-This file combines [synthetic posts](../evaluations/hover-inputs.json) and [recorded Flint proposals](../replay/proposals.json) with fictional names, illustrative dates and editorial categories. The examples use the original actions, questions, tools and interpretations. The replay omits fields such as experiments and full episode passages. The two-second timer gives you time to cancel. It is independent of model speed. Changes stay in memory and Ask Flint is unavailable.
+The replay starts with five episode ideas. To see the brief change, open **Episode ideas** before saving the first post. Choose **Verification**, read the original brief, then return to the feed and hover over the correction. The new comparison gets a fresh checklist.
+
+The [synthetic posts](../evaluations/hover-inputs.json) use fictional authors and illustrative dates. The [recorded Flint proposals](../replay/proposals.json) supply the decisions, questions, tools and interpretations. The talking points, counterpoints and checklists are [sample host notes](../replay/host-notes.json) written for this replay. The 1.5-second hover matches the live gesture. No model runs in the file. Changes stay in memory and Ask Flint is unavailable.
 
 Build the same file with Python 3.11+ from the repository root. Choose a new output path.
 
@@ -24,7 +26,7 @@ Use Chrome, Python 3.11 or newer and uv. The first setup needs internet access t
 1. Clone the repository to a stable location and run `python3 install.py` from its root. This registers a local Chrome native messaging bridge for the current macOS user. Moving the checkout requires re-registration.
 2. Open `chrome://extensions`, enable Developer mode and choose **Load unpacked**. Select the `extension` directory. Leave personal capture off for the demo.
 3. Click the extension icon, then **Try demo**. The separate demo database contains synthetic originals and explicitly authored interpretations.
-4. Hover for two seconds over the browser performance claim. Moving away, scrolling or pressing Escape cancels the countdown. Option + X opens the panel immediately. Open its pitch and compare the reported baselines. Add the idea to **Next episode** and edit your opener.
+4. Hover for 1.5 seconds over the browser performance claim. Moving away, scrolling or pressing Escape cancels the countdown. Option + X opens the panel immediately. Open its pitch and compare the reported baselines. Add the idea to **Next episode** and edit your opener.
 5. Use **Dashboard** to return to Episode ideas. **Demo feed** takes you back to browsing.
 
 ## Live inference with llama.cpp
@@ -65,15 +67,24 @@ Look for a validated decision and, when Flint proposes one, a question. The chec
 
 ### Connect Chrome on macOS
 
-Use the same terminal with the exported variables. With [the browser test dependencies](../VERIFICATION.md#repeat-the-checks) installed, you can first run `uv run tests/hover_live.py` against synthetic pages in a temporary profile. Leave personal analysis off during this trial.
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) if needed. Use the same terminal as the synthetic check so any custom port and key path carry over.
 
-To register the live configuration for the current macOS user, run the command below. It updates the Chrome bridge, including any previous registration for this app.
+<details>
+<summary>Optional browser check before registration</summary>
+
+Install the [browser test dependencies](../VERIFICATION.md#repeat-the-checks) and pause any existing personal analysis. Run `FLINT_LAUNCHER=llama.cpp uv run tests/hover_live.py` to try live inference on synthetic pages in a temporary profile.
+
+</details>
+
+Run this from the repository root to register the Chrome bridge for your macOS user. It replaces any previous registration for this app. The first install downloads the native host dependencies.
 
 ```sh
 FLINT_LAUNCHER=llama.cpp python3 install.py
 ```
 
-[Load the extension](#try-the-synthetic-example-on-macos) or reload it if already installed. Register again after changing the local port or key path. Copilot releases an idle session after one hour. You control when to shut down the server and tunnel.
+Open `chrome://extensions` and enable **Developer mode**. Choose **Load unpacked** and select the repository’s `extension` directory. If Copilot is already installed, click **Reload** on its card instead. [Enable capture and try your first hover](#use-your-own-posts).
+
+Register again after changing the local port or key path. Copilot releases an idle session after one hour. You control when to shut down the server and tunnel.
 
 To return to offline use, turn off analysis in **Privacy & capture**, run `unset FLINT_LAUNCHER FLINT_LLAMA_PORT FLINT_LLAMA_KEY_FILE`, run `python3 install.py` again and reload the extension. Text and metadata search remain available. Semantic search additionally requires the local artifacts and checksums in [encoder.py](../copilot/encoder.py).
 
@@ -90,9 +101,14 @@ Only point this at trusted Python code. The bridge imports the file. [inference.
 
 ## Use your own posts
 
-Pause any older capture extension first. Enable intentional capture and analysis under **Privacy & capture**. Refresh any X tabs that predate the install.
+1. Pause any older capture extension. Click the Copilot toolbar icon and choose **Set up capture** or **Privacy & capture**.
+2. Select **Enable intentional capture** and **Analyze with Flint 1.1**, then **Save settings**. If the analysis option is missing, check the [bridge registration](#connect-chrome-on-macos).
+3. Refresh X tabs that were open when you installed or reloaded Copilot. Move the pointer onto the plain text of a public post. A **Save & open** ring appears beside the pointer. Hold for 1.5 seconds or press **Option + X** to save immediately. Move away, scroll or press Escape to cancel before the ring completes.
 
-- Hold the pointer over verified public post text for 1.5 seconds or press Option + X. Move away, scroll or press Escape to cancel before the ring completes. Hovering a verified embedded post targets its author.
+**If no ring appears**, focus the X tab, exit any text editor and move the pointer off the post and back onto its text. Try another public post. Copilot skips protected posts and layouts where it can’t verify the author and source. If the whole tab stays silent, refresh it with **Command + R**. If the panel opens but analysis stalls, [check the server connection](#check-one-synthetic-post).
+
+### Explore the archive
+
 - **Open pitch** shows the evolving question and its evidence. Change a tool chip to see who else mentioned it in your saved posts over 48 hours. Use **+** for a missed name. Tool selection never changes the pitch.
 - In **Episode ideas**, filter or open a brief, then add it to **Next episode**. Edit and move segments there. Removing a segment leaves the evidence in Saved posts.
 - In **Saved posts**, search every retained original, add notes, correct tool names, rerun a single analysis or review a local deletion. **Ask Flint** starts from a pitch’s sources when opened inside its brief. Review the coverage and citations before saving an answer.

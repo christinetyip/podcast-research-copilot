@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Podcast Research Copilot",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Turn everyday browsing into podcast research. Hover on X or press Option + X to save evidence for your next episode.",
   "permissions": [
     "nativeMessaging",

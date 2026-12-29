@@ -571,6 +571,38 @@ aside small {
   font-weight: 600;
   color: var(--navy);
 }
+.discussion {
+  margin: 20px 0 8px;
+}
+.lead .prompts {
+  padding-left: 20px;
+  color: var(--soft);
+}
+.lead .prompts li + li {
+  margin-top: 6px;
+}
+.prep {
+  display: flex;
+  align-items: flex-start;
+  cursor: pointer;
+  color: var(--soft);
+}
+.prep + .prep,
+.test .prep {
+  margin-top: 12px;
+}
+.prep input {
+  flex: none;
+  margin-top: 4px;
+}
+.prep input:checked + span {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.conversation > p {
+  margin-bottom: 22px;
+  color: var(--soft);
+}
 .test {
   background: #4e5f420c;
   padding: 22px;

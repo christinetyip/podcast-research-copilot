@@ -10,7 +10,7 @@ The [matched extractor experiment](evaluations/README.md) alternated the old and
 
 The [browser harness](tests/hover_live.py) exercises the installed extension against intercepted synthetic pages and a temporary archive. It separates a cold shortcut, intentional hovers, cancellation and a cached revisit. The clock starts at the gesture. Panel observations come from Chromium’s accessibility tree, so they can’t establish the precise time a user sees a pixel change.
 
-The [offline replay](docs/setup.md#no-installation) lets you follow an opening report and a correction into the same brief. It reuses recorded interpretations and runs no inference. Its two-second timer is a navigation aid. For live performance testing, separate warm and cold sessions, account for work discarded on cancellation and check proposed questions against the original reports.
+The [offline replay](docs/setup.md#no-installation) lets you follow an opening report and a correction into the same brief. It reuses recorded interpretations and runs no inference. Its 1.5-second countdown matches the live gesture and measures no inference time. For live performance testing, separate warm and cold sessions, account for work discarded on cancellation and check proposed questions against the original reports.
 
 ## Repeat the checks
 
@@ -37,7 +37,7 @@ Run `python3 -B -m evaluations.compare` separately to compare the [bundled basel
 | [llama.cpp adapter](tests/test_llama_cpp.py) | A local test server exercises model selection, credentials, redirects, incomplete answers and recovery after an outage. These tests run without weights. |
 | [Worker](tests/worker.cjs) | Pending saves survive a reconnect. Only the inspected document can confirm a removal. |
 | [Panel](tests/podcast_panel.py) | A tool link opens matching posts. A pitch link opens the brief. The same test exercises four viewport sizes in [light](docs/screenshots/podcast-panel-light.png) and [dark](docs/screenshots/podcast-panel-dark.png) themes using synthetic examples. |
-| [Navigation](tests/continuity.py) | The same post appears on seven views. Refreshing after an extension update restores capture. |
+| [Navigation](tests/continuity.py) | The same post appears on seven views. The tab retries an interrupted settings request. A late reply cannot override a newer pause. Refreshing after an extension update restores capture. |
 | [Privacy](tests/privacy.py) | Private routes and ambiguous cards stay out of the archive. This test enables automatic capture in a disposable profile to exercise the parser on every visible card. The settings screen enables intentional saves only. |
 | [Dashboard](tests/dashboard.py) | Edit the outline, remove a source and inspect the saved answer warning. Includes a 200-idea archive and widths down to 390 px. |
 

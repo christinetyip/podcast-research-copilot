@@ -509,8 +509,7 @@
   };
   window.navigation?.addEventListener('currententrychange', routeChanged);
   window.addEventListener('popstate', routeChanged);
-  const HOVER_MS = 1500,
-    PREVIEW_MS = 300;
+  const PREVIEW_MS = 300;
   let countdown = null,
     lastOpened = null,
     inspectedQuote = null;
@@ -686,7 +685,7 @@
       x,
       y,
     });
-    task.cue = hoverCue(post.handle, task, HOVER_MS);
+    task.cue = hoverCue(post.handle, task);
     // Let the pointer cross a neighbour on the way to the panel. Once it
     // settles, don't leave another author's findings beside the new target.
     task.switchTimer = setTimeout(() => contextPanel.moveTo(article), 180);
@@ -737,16 +736,42 @@
   );
   window.addEventListener('blur', cancel);
   window.addEventListener('pagehide', cancel);
-  let changed = false;
+
+  // A worker can miss the first request. Keep capture off until settings arrive.
+  const retryDelays = [350, 1000, 3000];
+  let modeKnown = false,
+    generation = 0,
+    retryTimer;
+
+  function applyMode(mode) {
+    clearTimeout(retryTimer);
+    generation++; // A late startup reply must never undo a newer pause.
+    modeKnown = true;
+    toggle(mode.active, mode.automatic === true);
+  }
   chrome.runtime.onMessage.addListener((msg) => {
-    if (typeof msg.active === 'boolean') {
-      changed = true;
-      toggle(msg.active, msg.automatic === true);
-    }
+    if (typeof msg.active === 'boolean') applyMode(msg);
   });
-  api({ action: 'captureMode' })
-    .then((value) => {
-      if (!changed) toggle(value.active, value.automatic);
-    })
-    .catch(() => {});
+
+  async function loadMode(attempt = 0) {
+    if (modeKnown || !chrome.runtime?.id) return;
+    clearTimeout(retryTimer);
+    const request = ++generation;
+    // Schedule before awaiting so a missing reply also gets a retry.
+    if (attempt < retryDelays.length)
+      retryTimer = setTimeout(() => loadMode(attempt + 1), retryDelays[attempt]);
+    const mode = await api({ action: 'captureMode' }).catch(() => null);
+    if (request === generation && typeof mode?.active === 'boolean') applyMode(mode);
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && !modeKnown) loadMode();
+  });
+  window.addEventListener('pageshow', (event) => {
+    if (!event.persisted) return;
+    // Settings can change while the tab is in the back/forward cache.
+    toggle(false, false);
+    modeKnown = false;
+    loadMode();
+  });
+  loadMode();
 })();

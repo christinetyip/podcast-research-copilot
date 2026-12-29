@@ -5,6 +5,7 @@
 """Exercise a standalone replay file without an extension, archive or network."""
 
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -23,6 +24,9 @@ def exercise(browser, url, touch=False):
         "request",
         lambda r: network.append(r.method) if r.url.startswith("http") else None,
     )
+    start_time = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    if not touch:
+        page.clock.install(time=start_time)
     page.goto(url)
     frame = page.frames[-1]
     articles = frame.locator("article")
@@ -39,8 +43,12 @@ def exercise(browser, url, touch=False):
     if touch:
         first.tap()
         frame.locator(".archive").click()
+        if synthetic:
+            page.locator(".prep input").first.check()
         page.locator(".backHome").click()
         page.locator(".coverage").wait_for()
+        if synthetic:
+            expect(page.locator(".lead .prep input").first).to_be_checked()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     else:
 
@@ -49,20 +57,31 @@ def exercise(browser, url, touch=False):
                 "async()=> (await copilotReplay.api({action:'overview'})).total"
             )
 
+        expect(frame.locator(".mouse")).to_contain_text("Hover for 1.5 seconds")
+        page.clock.pause_at(start_time + timedelta(minutes=1))
         start = count()
         cue = frame.get_by_text("Save & open", exact=False)
         first.hover()
         cue.wait_for()
         page.mouse.wheel(0, 200)
         expect(cue).to_have_count(0)
-        page.wait_for_timeout(2050)
+        page.clock.fast_forward(2000)
         assert count() == start and not panel.count()
-        frame.locator(".intro").hover()
+        intro = frame.locator(".intro")
         frame.evaluate("scrollTo(0,0)")
+        intro.hover()
         first.locator(".body").hover()
         cue.wait_for()
-        page.wait_for_timeout(1400)
+        intro.hover()
+        page.clock.fast_forward(2000)
         assert count() == start and not panel.count()
+        first.locator(".body").hover()
+        cue.wait_for()
+        page.clock.fast_forward(1499)
+        assert count() == start and not panel.count()
+        page.clock.fast_forward(1)
+        assert first.get_attribute("data-inspected") is not None
+        page.clock.resume()
         frame.locator(".story h2").wait_for()
         assert count() == start + 1
         expect(first.locator(".savedMark")).to_be_visible()
@@ -72,9 +91,23 @@ def exercise(browser, url, touch=False):
             expect(choices.nth(1)).to_have_attribute("aria-pressed", "true")
         frame.locator(".archive").click()
         page.locator(".backHome").wait_for()
+        if synthetic:
+            expect(page.locator("#mode")).to_contain_text("Sample host notes")
+            expect(page.locator(".prompts li")).to_have_count(2)
+            expect(page.locator(".report")).to_have_count(2)
+            expect(page.locator(".conversation")).to_contain_text("Counterpoints")
+            expect(page.locator(".prep input")).to_have_count(2)
+            page.locator(".prep input").first.check()
+            page.locator(".backHome").click()
+            expect(page.locator(".lead .prep input").first).to_be_checked()
+            expect(page.locator(".lead .prompts")).to_contain_text("fixed one date")
+            page.locator(".lead [data-action=brief]").click()
         page.locator('[data-action="add"]').first.click()
         expect(page.locator("#outlineCount")).to_contain_text("1")
         page.locator('nav [data-action="next"]').click()
+        if synthetic:
+            expect(page.locator(".segment .prep input").first).to_be_checked()
+            expect(page.locator(".segment .prompts li")).to_have_count(2)
         page.locator('[data-action="segment"]').click()
         question = "Which result should we try to reproduce?"
         page.locator('dialog [name="question"]').fill(question)

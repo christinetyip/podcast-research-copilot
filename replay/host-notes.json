@@ -1,0 +1,90 @@
+{
+  "0": {
+    "points": [
+      "Which optional field did the agent invent? Walk through the bug it would have caused.",
+      "Would you ask for a prop contract on a one-off screen or only on a shared component?"
+    ],
+    "limit": "A slower first draft could still mean a faster review. We only have the first half of that comparison.",
+    "tasks": [
+      "Give Loon the same UI change twice, once with a prop contract and once without.",
+      "Time both versions through review and count unsupported fields in each diff."
+    ]
+  },
+  "1": {
+    "points": [
+      "What did the recorded response contain that the handwritten mock left out?",
+      "How would you keep a payment fixture useful after its dates go stale?"
+    ],
+    "limit": "The two tests may have used different dates. That could explain the difference on its own.",
+    "tasks": [
+      "Freeze the clock and run both fixtures against the same expired card.",
+      "Compare the response fields and mark the first difference that changes the result."
+    ]
+  },
+  "3": {
+    "points": [
+      "When a file moves, what should a search for its old name return?",
+      "Could a rename trigger a targeted refresh instead of rebuilding the entire index?"
+    ],
+    "limit": "The report measures faster indexing. It doesn’t say how often the agent retrieved the wrong file.",
+    "tasks": [
+      "Rename a file without changing its contents and rebuild only the changed entries.",
+      "Search for the old path, new path and a symbol. Compare the hits with a full rebuild."
+    ]
+  },
+  "4": {
+    "points": [
+      "Which shared fixture made the agents interfere with each other?",
+      "Would a separate schema per agent prevent the same collision at a lower cost?"
+    ],
+    "limit": "Disk usage doubled in this run. We don’t know how much space each additional agent would need.",
+    "tasks": [
+      "Run two agents against the same fixture in a shared database, then in isolated copies.",
+      "Log collisions and peak disk use. Repeat with separate schemas."
+    ]
+  },
+  "5": {
+    "points": [
+      "At what point did the suggestion arrive too late to use?",
+      "Would the same model feel fast enough for a code review that runs in the background?"
+    ],
+    "limit": "The model fit in memory. We still need to separate the initial load from pauses during typing.",
+    "tasks": [
+      "Replay the same edits with two GPU layer settings that fit on the laptop.",
+      "After warmup, time the first suggestion and count how often typing overtakes it."
+    ]
+  },
+  "6": {
+    "points": [
+      "Which design decision made the missing accessibility requirement visible?",
+      "Would a keyboard walkthrough of a single sketch have exposed it just as early?"
+    ],
+    "limit": "A sketch can prompt a useful question. It can’t establish that the finished interface works with a keyboard.",
+    "tasks": [
+      "Sketch three versions of one flow and mark the intended focus order on each.",
+      "Build the strongest version and try the full flow without a mouse."
+    ]
+  },
+  "7": {
+    "points": [
+      "Which dependency did the test selector miss when the import broke?",
+      "What would you still run on every pull request, even with a reliable dependency graph?"
+    ],
+    "limit": "The faster run missed a downstream failure. Its time saving excludes the work of finding and fixing that break.",
+    "tasks": [
+      "Replay the breaking change with the selected tests and the full suite.",
+      "Add a downstream import check. Record the time to the first useful failure in all three runs."
+    ]
+  },
+  "10": {
+    "points": [
+      "Alex fixed one date and the mock caught the bug too. What did the first comparison actually test?",
+      "If both tests catch the bug, what would make a recorded response worth maintaining?"
+    ],
+    "limit": "Both reports come from Alex. The rerun changes the original conclusion, but it gives us no independent replication.",
+    "tasks": [
+      "Freeze the clock. Run the mock and the replay with the same expired card.",
+      "Change only the date. Bring the four outcomes to the recording."
+    ]
+  }
+}

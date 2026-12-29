@@ -195,5 +195,62 @@ def update(ctx, feed, shown):
     print("PASS real isolated extension reload, stale tab guidance, refresh recovery")
 
 
+def reconnect(ctx):
+    """Interrupt startup on a synthetic Following tab, then check a concurrent pause."""
+    admin = ctx.new_page()
+    admin.goto(f"chrome-extension://{extension_id()}/index.html?demo=0")
+    admin.evaluate("api({action:'setActive', active:true, automatic:false})")
+    worker = next(w for w in ctx.service_workers if extension_id() in w.url)
+    worker.evaluate("""() => {
+        const original = handle;
+        globalThis.attempts = 0;
+        handle = async (req, sender) => {
+            if (req.action !== "captureMode") return original(req, sender);
+            if (++attempts === 1) throw Error("Startup interrupted");
+            const mode = await original(req, sender);
+            if (globalThis.delayReply)
+                await new Promise(resolve => { globalThis.resumeReply = resolve; });
+            return mode;
+        };
+    }""")
+    feed = ctx.new_page()
+    feed.route(
+        "**/*",
+        lambda route: route.fulfill(
+            content_type="text/html", body=f"<main>{REPOST}</main>"
+        ),
+    )
+    feed.goto("https://x.com/home")
+    feed.bring_to_front()
+    feed.wait_for_timeout(1200)
+    assert worker.evaluate("attempts") == 2, "Following tab never recovered"
+    feed.locator("#p-text").hover()
+    feed.wait_for_timeout(1800)
+    assert admin.evaluate("id=>api({action:'get',id})", POST)["handle"] == "author"
+
+    # Hold a valid startup reply until after a newer pause reaches the tab.
+    feed.mouse.move(900, 590)
+    worker.evaluate("globalThis.delayReply = true")
+    feed.reload()
+    feed.evaluate("html=>document.querySelector('main').innerHTML=html", repost())
+    feed.wait_for_timeout(150)
+    assert worker.evaluate("typeof resumeReply") == "function"
+    admin.evaluate("api({action:'setActive', active:false})")
+    feed.wait_for_timeout(150)
+    worker.evaluate("resumeReply()")
+    feed.wait_for_timeout(500)
+    feed.locator("#p-text").hover()
+    feed.wait_for_timeout(150)
+    session = ctx.new_cdp_session(feed)
+    assert not any(
+        "Save & open" in node.get("name", {}).get("value", "")
+        for node in session.send("Accessibility.getFullAXTree")["nodes"]
+    ), "Late settings reply reactivated hover"
+    assert worker.evaluate("attempts") == 3, "Pause should cancel pending retries"
+    assert not admin.evaluate("id=>api({action:'get',id})", ORIGINAL)
+    print("PASS interrupted startup recovers on Following and respects a newer pause")
+
+
 if __name__ == "__main__":
     main(exercise)
+    main(reconnect)

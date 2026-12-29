@@ -24,6 +24,7 @@ CASES = {
 def samples():
     inputs = json.loads((ROOT / "evaluations/hover-inputs.json").read_text())
     proposals = json.loads(Path(__file__).with_name("proposals.json").read_text())
+    notes = json.loads(Path(__file__).with_name("host-notes.json").read_text())
     results = {r["case"]: r for r in proposals}
     for i, (name, category) in CASES.items():
         r = results[i]
@@ -37,6 +38,7 @@ def samples():
             "body": inputs[i],
             "status": "ready",
             "origin": "recorded",
+            "hostNotes": notes[str(i)],
             "kind": r["kind"],
             "weight": WEIGHT[r["kind"]],
             "pitchId": r["pitch"],

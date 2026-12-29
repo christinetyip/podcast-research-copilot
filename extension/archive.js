@@ -815,6 +815,16 @@ function stack(p) {
   const more = p.authors - Math.min(4, p.contributors.length);
   return `<button type="button" class="people" data-action="people" data-value="${e(p.id)}" title="Contributors across all saved sources for this pitch">${contributors(p.contributors)}${more > 0 ? '<span class="extra">+' + more + '</span>' : ''}<span>${count(p.authors, 'contributor')} · ${count(p.count, 'post')}</span></button>`;
 }
+function talkingPoints(notes) {
+  return `<ol class="prompts">${join(notes.points, (text) => `<li>${e(text)}</li>`)}</ol>`;
+}
+function prepChecklist(p) {
+  return `<div class="rubric">${paperclip} Before recording</div>
+    ${join(p.hostNotes.tasks, (task, i) => {
+      const key = p.posts[0].id + '-' + i;
+      return `<label class="prep"><input type="checkbox" data-prep="${e(key)}"${replay.isDone(key) ? ' checked' : ''}><span>${e(task)}</span></label>`;
+    })}`;
+}
 function lead(p, full = false) {
   const context = p.episode
     ? '<div class="rubric">From the show</div>' + episode(p.episode, full)
@@ -826,9 +836,10 @@ function lead(p, full = false) {
       ${overline(p)}
       <h2>${e(p.question)}</h2>
       <p class="addition"><b>${p.outline?.changed ? 'What changed' : 'Why now'}</b> ${e(p.addition || 'No supporting evidence remains. Check the original sources before recording.')}</p>
+      ${p.hostNotes && !full ? '<div class="rubric discussion">Talking points</div>' + talkingPoints(p.hostNotes) : ''}
       ${full ? '' : `<div class="actions">${button('brief', 'Read brief →', p.id, 'ask')}${addButton(p)}</div>`}
     </div>
-    <aside>${context}
+    <aside>${p.hostNotes ? prepChecklist(p) : context}
       <div class="rubric">Saved evidence</div>${stack(p)}
       <small>All time${p.updated ? ' · Updated ' + e(date(p.updated)) : ''}</small>
     </aside>
@@ -846,7 +857,7 @@ function ideas() {
   const coverage =
     data.analyzed > 0
       ? `<p class="coverage">${
-          demo
+          demo || replay?.synthetic
             ? 'Based on <strong>' + count(data.analyzed, 'sample post') + '</strong>'
             : 'Copilot has analyzed <strong>' + count(data.analyzed, 'saved X post') + '</strong>'
         }. Ideas evolve as you save more.</p>`
@@ -960,7 +971,13 @@ function evidence(posts) {
     })
   );
 }
-function conversation(p) {
+function conversation(p, inOutline = false) {
+  if (p.hostNotes)
+    return `<div class="conversation">
+      <h3>Talking points</h3>${talkingPoints(p.hostNotes)}
+      <h3>Counterpoints & limits</h3><p>${e(p.hostNotes.limit)}</p>
+      ${inOutline ? `<div class="test">${prepChecklist(p)}</div>` : ''}
+    </div>`;
   const reports = p.posts || [];
   const byAuthor = new Map();
   for (const s of reports) {
@@ -1031,7 +1048,7 @@ function outline(pitches) {
     <p><b>${p.outline.changed ? 'What changed' : 'Why now'}</b> ${e(p.addition || 'No supporting evidence remains. Your edits are still here.')}</p>
     ${p.outline.text ? `<p class="annotation">${e(p.outline.text)}</p>` : ''}
     <div class="actions">${button('segment', 'Edit question', p.id, 'secondary')}${button('notes', p.outline.text ? 'Edit notes' : 'Add notes', p.id, 'secondary')}${p.count ? askButton(p.id) : ''}</div>
-    <div class="columns">${conversation(p)}<div>${p.episode ? '<h3>Earlier coverage</h3>' + episode(p.episode, true) : ''}
+    <div class="columns">${conversation(p, true)}<div>${p.episode ? '<h3>Earlier coverage</h3>' + episode(p.episode, true) : ''}
       <details data-key="sources${e(p.id)}"><summary>Sources · ${count(p.count)}</summary>${evidence(p.posts)}</details>
       ${p.updated ? button('brief', 'Read brief →', p.id) : ''}</div></div>
     </section>`,
@@ -1172,7 +1189,9 @@ function chromeForArchive() {
   $('#outlineCount').textContent = size ? ' ' + size : '';
   if (replay) {
     $('#mode').textContent =
-      (replay.synthetic ? 'Synthetic posts' : 'Podcast Research Copilot') + ' · Recorded Flint analysis';
+      replay.synthetic
+        ? 'Synthetic posts · Recorded Flint analysis · Sample host notes'
+        : 'Podcast Research Copilot · Recorded Flint analysis';
     $('#controls').innerHTML = button('feed', '← Back to feed');
     $('#status').textContent = 'Offline replay · Changes last until you reload this page';
     return;

@@ -8,14 +8,24 @@ function createReplay(rows, feed, synthetic = false) {
     .slice(1)
     .filter((p) => p.editorial.action === 'creates')
     .sort((a, b) => a.published - b.published);
+  // Leave two new ideas and the correction for the reader to discover.
+  const initialCount = synthetic ? openings.length - 2 : Math.floor(openings.length / 2);
   const saved = new Set(
     openings
       .filter(
         (p, i) =>
-          i < Math.floor(openings.length / 2) || rows.some((q) => q !== p && q.pitchId === p.pitchId),
+          i < initialCount || rows.some((q) => q !== p && q.pitchId === p.pitchId),
       )
       .map((p) => p.id),
   );
+  // A correction gets its own checklist. Progress lasts until the page reloads.
+  const completed = new Set();
+  document.getElementById('dash').addEventListener('change', ({ target }) => {
+    const key = target.dataset.prep;
+    if (!key) return;
+    if (target.checked) completed.add(key);
+    else completed.delete(key);
+  });
   const edits = new Map(),
     outline = new Map();
   const clock = Math.max(...rows.map((p) => p.published));
@@ -55,6 +65,8 @@ function createReplay(rows, feed, synthetic = false) {
       tools: names(posts).slice(0, 6),
       updated: posts[0].published,
       question: lead.question,
+      // Prep follows the most recent saved report, including any correction.
+      hostNotes: posts[0].hostNotes,
       category: lead.category,
       secondary: lead.secondary,
       addition: current.addition,
@@ -211,6 +223,7 @@ function createReplay(rows, feed, synthetic = false) {
     clock,
     synthetic,
     isSaved: (id) => saved.has(id),
+    isDone: (key) => completed.has(key),
     showFeed,
     showDashboard() {
       if (!frame.hidden) feedOffset = frame.contentWindow.scrollY;

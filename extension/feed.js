@@ -1,5 +1,5 @@
 (() => {
-  const HOVER_MS = 2000;
+  document.getElementById('hoverSeconds').textContent = HOVER_MS / 1000;
   const posts = document.getElementById('posts'),
     status = document.getElementById('status');
   const retry = document.getElementById('retry');
@@ -37,8 +37,7 @@
   const updateClips = () => posts.querySelectorAll('video').forEach(playback);
   document.addEventListener('visibilitychange', updateClips);
   if (replay) {
-    document.querySelector('.intro .mouse').innerHTML =
-      'Replay · Hover for 2 seconds or press <kbd>⌥ X</kbd>';
+    document.querySelector('.intro .mouse').prepend('Replay · ');
     document.querySelector('.intro .touch').textContent = 'Replay · Tap a post';
     window.addEventListener('suspendfeed', () => {
       suspended = true;
@@ -110,7 +109,7 @@
     }
     cancel();
     const task = (pending = { article, x: e.clientX, y: e.clientY });
-    task.cue = hoverCue(article.dataset.handle, task, HOVER_MS);
+    task.cue = hoverCue(article.dataset.handle, task);
     task.switchTimer = setTimeout(() => contextPanel.moveTo(article), 180);
     task.timer = setTimeout(() => {
       if (task !== pending) return;

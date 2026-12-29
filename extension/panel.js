@@ -22,7 +22,10 @@ const demoArt = (() => {
     },
   };
 })();
-function hoverCue(handle, task, duration) {
+
+// The live extension, demo feed and standalone replay use the same gesture.
+const HOVER_MS = 1500;
+function hoverCue(handle, task) {
   const cue = document.createElement('div');
   cue.style.cssText = 'all:initial;position:fixed;pointer-events:none;z-index:2147483646';
   const root = cue.attachShadow({
@@ -43,7 +46,7 @@ function hoverCue(handle, task, duration) {
     cue.style.top = (task.y + 55 > innerHeight ? task.y - 40 : task.y + 18) + 'px';
     root
       .querySelector('i')
-      .style.setProperty('--done', Math.min(100, (100 * (performance.now() - start)) / duration) + '%');
+      .style.setProperty('--done', Math.min(100, (100 * (performance.now() - start)) / HOVER_MS) + '%');
     requestAnimationFrame(paint);
   }
   paint();
